@@ -7,7 +7,8 @@
     "validate": "node scripts/validate.js",
     "check": "npm run build && npm run validate",
     "test": "node --test scripts/update-blog.test.js",
-    "links": "node scripts/check-links.js"
+    "links": "node scripts/check-links.js",
+    "discord:screenshots": "node scripts/discord-screenshots.js"
   },
   "devDependencies": {
     "esbuild": "0.24.2"

@@ -1,3 +1,6 @@
 orders.json
 users.json
 node_modules/
+
+# Images pulled by scripts/discord-screenshots.js (curate before committing)
+discord-screenshots/
