@@ -2,17 +2,18 @@
 // HTML: network-first (so updates ship immediately)
 // Static same-origin assets: cache-first (they carry ?v= cache busters)
 
-const CACHE_NAME = "windhelm-ac87b9b7";
+const CACHE_NAME = "windhelm-cd0b58ab";
 
 // Core assets to cache on install
 const PRECACHE_ASSETS = [
   "/",
-  "/styles.min.css?v=dbd3a66a",
-  "/script.min.js?v=0d519209",
+  "/styles.min.css?v=3294e6cf",
+  "/script.min.js?v=eeb299d4",
   "/media/Logo.webp",
   "/media/favicon.png",
-  "/media/islandbg.webp",
-  "/media/BGVideo-poster.webp",
+  "/media/clips/hero-reel.webp",
+  "/media/fonts/cinzel.woff2",
+  "/media/fonts/inter.woff2",
 ];
 
 self.addEventListener("install", (event) => {

@@ -30,8 +30,9 @@ const ROOT = path.join(__dirname, "..");
 //   src/js/<page>.js   -> <page>.min.js
 const ASSETS = [
   { src: "src/script.js", out: "script.min.js", loader: "js" },
-  // styles.css (structure) then theme.css (look) are one bundle.
-  { src: ["src/styles.css", "src/theme.css"], out: "styles.min.css", loader: "css" },
+  // styles.css (structure), theme.css (look), cinematic.css (gameplay-first
+  // redesign layer) are one bundle, in that order.
+  { src: ["src/styles.css", "src/theme.css", "src/cinematic.css"], out: "styles.min.css", loader: "css" },
   { src: "src/consent.js", out: "consent.min.js", loader: "js" },
 ];
 for (const [dir, ext, loader] of [

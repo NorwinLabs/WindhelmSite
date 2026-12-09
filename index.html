@@ -260,7 +260,7 @@
     <title>Windhelm® - Epic Story-Driven RPG with Free Lifetime Updates</title>
 
     <!-- Theme color for mobile browsers -->
-    <meta name="theme-color" content="#1e1b4b" />
+    <meta name="theme-color" content="#07080c" />
 
     <!-- Favicon -->
     <link rel="icon" href="media/favicon.png" />
@@ -268,18 +268,14 @@
     <!-- Preload critical resources for optimal performance -->
     <link
       rel="preload"
-      href="media/BGVideo-poster.webp"
+      href="media/clips/hero-reel.webp"
       as="image"
       type="image/webp"
       fetchpriority="high"
     />
+    <link rel="preload" href="media/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="media/Logo.webp" as="image" type="image/webp" />
-    <link
-      rel="preload"
-      href="media/islandbg.webp"
-      as="image"
-      type="image/webp"
-    />
 
     <!-- Performance hints -->
     <link rel="dns-prefetch" href="//gamalytic.com" />
@@ -288,6 +284,18 @@
     <!-- Critical CSS - Minimal inline for fastest first paint -->
     <style>
       /* Minimal Critical CSS - Only above-the-fold styles */
+      @font-face {
+        font-family: "Cinzel";
+        src: url("media/fonts/cinzel.woff2") format("woff2");
+        font-weight: 400 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("media/fonts/inter.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
       :root {
         --primary-color: #2563eb;
         --primary-dark: #1d4ed8;
@@ -335,7 +343,7 @@
         font-size: 1rem;
         line-height: 1.6;
         color: var(--gray-800);
-        background: url("media/islandbg.webp") repeat;
+        background: #07080c;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
@@ -869,7 +877,7 @@
 
     <!-- Full stylesheet is render-blocking on purpose: loading it async made the
          unstyled page jump when it arrived (CLS ~1.6). -->
-    <link rel="stylesheet" href="styles.min.css?v=dbd3a66a" />
+    <link rel="stylesheet" href="styles.min.css?v=3294e6cf" />
 
     <!-- Click tracking (sent to Microsoft Clarity as custom events) -->
     <script>
@@ -923,13 +931,12 @@
 
           <div class="nav-menu" id="nav-menu">
             <a href="#home" class="nav-link">Home</a>
+            <a href="#gameplay" class="nav-link">Gameplay</a>
             <a href="#features" class="nav-link">Features</a>
-            <a href="#discord" class="nav-link">Discord</a>
-            <a href="#updates" class="nav-link">Updates</a>
+            <a href="#media" class="nav-link">Media</a>
+            <a href="#updates" class="nav-link">News</a>
             <a href="#faq" class="nav-link">FAQ</a>
-            <a href="#contact" class="nav-link">Contact</a>
-            <a href="https://norwinlabs.com/software.html#opensource" class="nav-link">Open Source</a>
-            <a href="https://norwinlabs.com/portfolio.html" class="nav-link">Portfolio</a>
+            <a href="#discord" class="nav-link">Community</a>
           </div>
           <div
             class="nav-overlay"
@@ -980,6 +987,14 @@
             </a>
           </div>
 
+          <a
+            href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=navcta"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-wishlist"
+            >Wishlist</a
+          >
+
           <button
             class="nav-toggle"
             id="nav-toggle"
@@ -995,8 +1010,8 @@
     </header>
 
     <main id="main-content">
-      <!-- Hero Section -->
-      <section id="home" class="hero section-animate">
+      <!-- Hero: full-bleed in-game reel -->
+      <section id="home" class="hero cine-hero section-animate">
         <div class="hero-background">
           <video
             id="hero-video"
@@ -1004,15 +1019,18 @@
             loop
             playsinline
             preload="none"
-            poster="media/BGVideo-poster.webp"
+            poster="media/clips/hero-reel.webp"
             class="hero-bg-video"
             webkit-playsinline
+            aria-hidden="true"
           ></video>
           <div class="hero-overlay"></div>
+          <div class="cine-grain" aria-hidden="true"></div>
         </div>
-        <div class="hero-content">
+        <div class="hero-content cine-hero-content">
+          <p class="cine-eyebrow">A procedurally generated fantasy RPG</p>
           <h1 class="hero-title-main">
-            <span style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Windhelm — story-driven RPG</span>
+            <span class="visually-hidden">Windhelm — story-driven RPG</span>
             <div class="logo-fire-container">
               <img
                 src="media/Logo.webp"
@@ -1029,58 +1047,42 @@
             <span id="hero-subheader-text">Preparing your destiny...</span>
           </div>
           <p class="hero-description">
-            Embark on an epic procedurally generated adventure where every
-            playthrough tells a unique tale. Featuring dynamic quests, legendary
-            heroes, and an ever-expanding world.
+            Every playthrough tells a new tale. Walk a world that is generated
+            fresh each time — from rolling grasslands to sun-baked dunes and
+            white cliffs above the clouds.
           </p>
-          <div class="release-date-banner">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <rect
-                x="3"
-                y="6"
-                width="18"
-                height="15"
-                rx="2"
-                stroke="currentColor"
-                stroke-width="2"
-              />
-              <path
-                d="M3 10h18M8 3v4M16 3v4"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-            </svg>
-            <span id="release-date">Demo Update Coming End of Q3 2026 — September 30, 2026</span>
-          </div>
           <div class="hero-cta">
             <a
               href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=home"
-              class="cta-button primary"
+              class="cta-button primary cine-btn-gold"
               target="_blank"
               rel="noopener noreferrer"
-              >Download the Free Demo on Steam!</a
             >
-            <a href="#features" class="cta-button secondary"
-              >Discover Features</a
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.62 20.51 6.363 24 11.979 24c6.624 0 11.979-5.354 11.979-11.979C23.958 5.354 18.603.001 11.979.001z"/></svg>
+              Play the Free Demo
+            </a>
+            <button
+              type="button"
+              class="cta-button secondary cine-btn-ghost"
+              data-lightbox-video="media/HeroVideoWorld.mp4"
+              data-lightbox-poster="media/clips/hero-reel.webp"
+              data-lightbox-caption="Windhelm — in-game world footage"
             >
+              <span class="cine-play-dot" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              Watch Gameplay
+            </button>
           </div>
-          <p
-            style="
-              margin-top: 0.75rem;
-              color: rgba(255, 255, 255, 0.7);
-              font-size: 0.85rem;
-              letter-spacing: 0.01em;
-            "
-          >
-            Join 1,600+ players who have already wishlisted Windhelm!
+          <div class="release-date-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="15" rx="2" stroke="currentColor" stroke-width="2" />
+              <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span id="release-date">Demo Update Coming End of Q3 2026 — September 30, 2026</span>
+          </div>
+          <p class="cine-social-proof">
+            Join 1,600+ players who have already wishlisted Windhelm
           </p>
 
           <!-- Platform Availability -->
@@ -1159,419 +1161,292 @@
             </div>
           </div>
         </div>
+        <a href="#gameplay" class="cine-scroll-cue" aria-label="Scroll to gameplay">
+          <span></span>
+        </a>
       </section>
 
-      <!-- Game Features Section -->
-      <!-- Gameplay video: gives first-time visitors a clear "watch it" action -->
-      <section id="gameplay" class="gameplay section-animate" aria-labelledby="gameplay-title">
-        <div class="container">
-          <header class="section-header">
-            <h2 id="gameplay-title" class="section-title">See Windhelm in action</h2>
-            <p class="section-subtitle">
-              A look at the procedurally generated world, straight from the game.
-            </p>
-          </header>
-          <div class="gameplay-frame">
-            <video
-              controls
-              playsinline
-              preload="none"
-              poster="media/BGVideo-poster.webp"
-              aria-label="Windhelm gameplay footage"
-            >
-              <source src="media/HeroVideoWorld.mp4" type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
-          </div>
+      <!-- Promise ticker -->
+      <div class="cine-ticker" aria-label="What you get with Windhelm">
+        <div class="cine-ticker-track">
+          <ul>
+            <li>Free demo on Steam</li>
+            <li>Free lifetime updates</li>
+            <li>No microtransactions</li>
+            <li>A new world every playthrough</li>
+            <li>Built in Unreal Engine</li>
+            <li>Made by a two-person indie team</li>
+          </ul>
+          <ul aria-hidden="true">
+            <li>Free demo on Steam</li>
+            <li>Free lifetime updates</li>
+            <li>No microtransactions</li>
+            <li>A new world every playthrough</li>
+            <li>Built in Unreal Engine</li>
+            <li>Made by a two-person indie team</li>
+          </ul>
         </div>
-      </section>
+      </div>
 
-      <section id="features" class="features section-animate">
+      <!-- Gameplay showcase: biome switcher over real in-game footage -->
+      <section id="gameplay" class="cine-showcase section-animate" aria-labelledby="gameplay-title">
         <div class="container">
-          <header class="section-header">
-            <h2 class="section-title">Why play Windhelm?</h2>
-            <p class="section-subtitle">
-              In a time that the game industry needs it most, Windhelm reinvents
-              the RPG genre by delivering an unparalleled experience that
-              immerses players in a rich, dynamic world where every choice
-              matters and every adventure is unique.
+          <header class="cine-head">
+            <p class="cine-kicker">Gameplay</p>
+            <h2 id="gameplay-title" class="cine-title">A world that's never the same twice</h2>
+            <p class="cine-lede">
+              Every clip below is captured in-game. Pick a biome — the
+              landscape is rebuilt by Windhelm's custom C++ terrain system on
+              each new journey.
             </p>
           </header>
 
-          <div class="features-showcase">
-            <div class="features-grid-modern">
-              <div class="feature-card-modern">
-                <div class="feature-card-header">
-                  <div class="feature-icon">
-                    <svg
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M3 7V5C3 3.9 3.9 3 5 3H19C20.1 3 21 3.9 21 5V7M3 7V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V7M3 7H21M12 11V17M9 14H15"
-                        stroke="url(#worldGradient)"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                      />
-                      <defs>
-                        <linearGradient
-                          id="worldGradient"
-                          x1="0%"
-                          y1="0%"
-                          x2="100%"
-                          y2="100%"
-                        >
-                          <stop offset="0%" style="stop-color: #8b5cf6" />
-                          <stop offset="100%" style="stop-color: #ec4899" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </div>
-                  <h3>Custom Procedural Terrain System</h3>
-                </div>
-                <!-- Add your gif/video here -->
-                <div class="feature-visual">
-                  <img
-                    src="media/Grasslandoverlook1.webp"
-                    width="800"
-                    height="256"
-                    alt="Custom C++ Procedural Terrain System"
-                    loading="lazy"
-                  />
-                </div>
-                <p>
-                  Explore procedurally generated landscapes that evolve with
-                  your choices. From mystical forests to ancient ruins, every
-                  location tells a unique story.
-                </p>
-                <div class="feature-accent"></div>
+          <div class="showcase" data-showcase>
+            <div class="showcase-stage">
+              <video
+                class="showcase-video"
+                muted
+                playsinline
+                preload="none"
+                poster="media/clips/grasslands.webp"
+                aria-label="In-game footage of the selected biome"
+              ></video>
+              <div class="showcase-vignette" aria-hidden="true"></div>
+              <div class="showcase-caption">
+                <span class="showcase-caption-kicker">Now exploring</span>
+                <span class="showcase-caption-title" data-showcase-title>Grasslands</span>
+                <span class="showcase-caption-text" data-showcase-text>Rolling hills that stretch to the horizon.</span>
               </div>
+              <button
+                type="button"
+                class="showcase-full"
+                data-lightbox-video="media/HeroVideoWorld.mp4"
+                data-lightbox-poster="media/clips/hero-reel.webp"
+                data-lightbox-caption="Windhelm — in-game world footage"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Full footage
+              </button>
+            </div>
 
-              <div class="feature-card-modern">
-                <div class="feature-card-header">
-                  <div class="feature-icon">
-                    <svg
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z"
-                        stroke="url(#characterGradient)"
-                        stroke-width="2"
-                      />
-                      <path
-                        d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z"
-                        stroke="url(#characterGradient)"
-                        stroke-width="2"
-                      />
-                      <defs>
-                        <linearGradient
-                          id="characterGradient"
-                          x1="0%"
-                          y1="0%"
-                          x2="100%"
-                          y2="100%"
-                        >
-                          <stop offset="0%" style="stop-color: #f59e0b" />
-                          <stop offset="100%" style="stop-color: #ef4444" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </div>
-                  <h3>Deep Character Development</h3>
-                </div>
-                <!-- Add your gif/video here -->
-                <div class="feature-visual">
-                  <img
-                    src="media/2.webp"
-                    width="800"
-                    height="450"
-                    alt="Deep Character Development"
-                    loading="lazy"
-                  />
-                </div>
-                <p>
-                  Become a legendary hero with extensive customization options.
-                  Master unique abilities, forge powerful equipment, and hone
-                  your skills through meaningful choices.
-                </p>
-                <div class="feature-accent"></div>
-              </div>
-
-              <div class="feature-card-modern">
-                <div class="feature-card-header">
-                  <div class="feature-icon">
-                    <svg
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
-                        stroke="url(#combatGradient)"
-                        stroke-width="2"
-                      />
-                      <defs>
-                        <linearGradient
-                          id="combatGradient"
-                          x1="0%"
-                          y1="0%"
-                          x2="100%"
-                          y2="100%"
-                        >
-                          <stop offset="0%" style="stop-color: #dc2626" />
-                          <stop offset="100%" style="stop-color: #7c3aed" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </div>
-                  <h3>Strategic Combat System</h3>
-                </div>
-                <!-- Add your gif/video here -->
-                <div class="feature-visual">
-                  <img
-                    src="media/3.webp"
-                    width="800"
-                    height="450"
-                    alt="Strategic Combat System"
-                    loading="lazy"
-                  />
-                </div>
-                <p>
-                  Engage in combat that rewards planning and skill. Master
-                  timing, positioning, and elements of the environment to
-                  overcome challenging encounters.
-                </p>
-                <div class="feature-accent"></div>
-              </div>
-
-              <div class="feature-card-modern">
-                <div class="feature-card-header">
-                  <div class="feature-icon">
-                    <svg
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M4.318 6.318C3.90009 6.73584 3.56862 7.23139 3.34254 7.7777C3.11645 8.32401 3 8.90803 3 9.5C3 10.0919 3.11645 10.676 3.34254 11.2223C3.56862 11.7686 3.90009 12.2642 4.318 12.682L12 20.364L19.682 12.682C20.5265 11.8385 21 10.6935 21 9.5C21 8.30653 20.5265 7.16149 19.682 6.318C18.8385 5.47353 17.6935 5 16.5 5C15.3065 5 14.1615 5.47353 13.318 6.318L12 7.636L10.682 6.318C10.2642 5.90009 9.76861 5.56862 9.2223 5.34254C8.67599 5.11645 8.09197 5 7.5 5C6.90803 5 6.32401 5.11645 5.7777 5.34254C5.23139 5.56862 4.73584 5.90009 4.318 6.318Z"
-                        stroke="url(#storyGradient)"
-                        stroke-width="2"
-                      />
-                      <defs>
-                        <linearGradient
-                          id="storyGradient"
-                          x1="0%"
-                          y1="0%"
-                          x2="100%"
-                          y2="100%"
-                        >
-                          <stop offset="0%" style="stop-color: #06b6d4" />
-                          <stop offset="100%" style="stop-color: #3b82f6" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </div>
-                  <h3>Story-Driven Experience</h3>
-                </div>
-                <!-- Add your gif/video here -->
-                <div class="feature-visual">
-                  <img
-                    src="media/4.webp"
-                    width="800"
-                    height="450"
-                    alt="Story-Driven Experience"
-                    loading="lazy"
-                  />
-                </div>
-                <p>
-                  Every decision matters in our narrative-focused gameplay.
-                  Experience branching storylines, memorable characters, and
-                  emotionally impactful moments.
-                </p>
-                <div class="feature-accent"></div>
-              </div>
-
-              <div class="feature-card-modern">
-                <div class="feature-card-header">
-                  <div class="feature-icon">
-                    <svg
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M17 20H7C5.89543 20 5 19.1046 5 18V9C5 7.89543 5.89543 7 7 7H17C18.1046 7 19 7.89543 19 9V18C19 19.1046 18.1046 20 17 20Z"
-                        stroke="url(#indieGradient)"
-                        stroke-width="2"
-                      />
-                      <path
-                        d="M12 3V7M9 4V6M15 4V6"
-                        stroke="url(#indieGradient)"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                      />
-                      <defs>
-                        <linearGradient
-                          id="indieGradient"
-                          x1="0%"
-                          y1="0%"
-                          x2="100%"
-                          y2="100%"
-                        >
-                          <stop offset="0%" style="stop-color: #10b981" />
-                          <stop offset="100%" style="stop-color: #059669" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </div>
-                  <h3>Indie Development Team</h3>
-                </div>
-                <!-- Add your gif/video here -->
-                <div class="feature-visual">
-                  <img
-                    src="media/5.webp"
-                    width="800"
-                    height="450"
-                    alt="Indie Development Team"
-                    loading="lazy"
-                  />
-                </div>
-                <p>
-                  Lovingly crafted by a passionate husband-wife team. We
-                  prioritize meaningful gameplay over flashy graphics, focusing
-                  on authentic RPG experiences.
-                </p>
-                <div class="feature-accent"></div>
-              </div>
-
-              <div class="feature-card-modern">
-                <div class="feature-card-header">
-                  <div class="feature-icon">
-                    <svg
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M17 20H7C5.89543 20 5 19.1046 5 18V9C5 7.89543 5.89543 7 7 7H17C18.1046 7 19 7.89543 19 9V18C19 19.1046 18.1046 20 17 20Z"
-                        stroke="url(#communityGradient)"
-                        stroke-width="2"
-                      />
-                      <path
-                        d="M9 12L11 14L15 10"
-                        stroke="url(#communityGradient)"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                      <defs>
-                        <linearGradient
-                          id="communityGradient"
-                          x1="0%"
-                          y1="0%"
-                          x2="100%"
-                          y2="100%"
-                        >
-                          <stop offset="0%" style="stop-color: #f97316" />
-                          <stop offset="100%" style="stop-color: #ea580c" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </div>
-                  <h3>Community Connection</h3>
-                </div>
-                <!-- Add your gif/video here -->
-                <div class="feature-visual">
-                  <img
-                    src="media/islandbg.webp"
-                    alt="Community Connection"
-                    loading="lazy"
-                  />
-                </div>
-                <p>
-                  Join our growing community of RPG enthusiasts. Share your
-                  stories, provide feedback, and help shape the future of
-                  Windhelm together.
-                </p>
-                <div class="feature-accent"></div>
-              </div>
+            <div class="showcase-tabs" role="tablist" aria-label="Biomes">
+              <button type="button" role="tab" class="showcase-tab" aria-selected="true"
+                data-src="media/clips/grasslands.mp4" data-poster="media/clips/grasslands.webp"
+                data-title="Grasslands" data-text="Rolling hills that stretch to the horizon.">
+                <img src="media/clips/grasslands.webp" alt="" width="160" height="90" loading="lazy" />
+                <span>Grasslands</span><i class="showcase-progress" aria-hidden="true"></i>
+              </button>
+              <button type="button" role="tab" class="showcase-tab" aria-selected="false"
+                data-src="media/clips/ridge.mp4" data-poster="media/clips/ridge.webp"
+                data-title="Highland Ridge" data-text="Crest a hill and the whole valley opens up below you.">
+                <img src="media/clips/ridge.webp" alt="" width="160" height="90" loading="lazy" />
+                <span>Highland Ridge</span><i class="showcase-progress" aria-hidden="true"></i>
+              </button>
+              <button type="button" role="tab" class="showcase-tab" aria-selected="false"
+                data-src="media/clips/forest.mp4" data-poster="media/clips/forest.webp"
+                data-title="Willow Wood" data-text="Dense canopies and hidden clearings off the beaten path.">
+                <img src="media/clips/forest.webp" alt="" width="160" height="90" loading="lazy" />
+                <span>Willow Wood</span><i class="showcase-progress" aria-hidden="true"></i>
+              </button>
+              <button type="button" role="tab" class="showcase-tab" aria-selected="false"
+                data-src="media/clips/river.mp4" data-poster="media/clips/river.webp"
+                data-title="Riverbank" data-text="Follow the water — it usually leads somewhere worth finding.">
+                <img src="media/clips/river.webp" alt="" width="160" height="90" loading="lazy" />
+                <span>Riverbank</span><i class="showcase-progress" aria-hidden="true"></i>
+              </button>
+              <button type="button" role="tab" class="showcase-tab" aria-selected="false"
+                data-src="media/clips/desert.mp4" data-poster="media/clips/desert.webp"
+                data-title="Dune Sea" data-text="Sun-scorched sands where the wind erases your tracks.">
+                <img src="media/clips/desert.webp" alt="" width="160" height="90" loading="lazy" />
+                <span>Dune Sea</span><i class="showcase-progress" aria-hidden="true"></i>
+              </button>
+              <button type="button" role="tab" class="showcase-tab" aria-selected="false"
+                data-src="media/clips/cliffs.mp4" data-poster="media/clips/cliffs.webp"
+                data-title="White Cliffs" data-text="Pale stone peaks high above the forests below.">
+                <img src="media/clips/cliffs.webp" alt="" width="160" height="90" loading="lazy" />
+                <span>White Cliffs</span><i class="showcase-progress" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- CTA After Features -->
-        <div class="container" style="margin-top: 4rem; text-align: center">
-          <div
-            style="
-              background: linear-gradient(
-                135deg,
-                rgba(139, 92, 246, 0.1),
-                rgba(236, 72, 153, 0.1)
-              );
-              border: 1px solid rgba(139, 92, 246, 0.2);
-              border-radius: 1.5rem;
-              padding: 3rem 2rem;
-              max-width: 700px;
-              margin: 0 auto;
-            "
-          >
-            <h3
-              style="
-                font-size: 2rem;
-                font-weight: 700;
-                color: #f1f5f9;
-                margin-bottom: 1rem;
-              "
-            >
-              Ready to Begin Your Adventure?
-            </h3>
-            <p
-              style="
-                font-size: 1.1rem;
-                color: #cbd5e1;
-                margin-bottom: 2rem;
-                line-height: 1.6;
-              "
-            >
-              Join thousands of adventurers who have wishlisted Windhelm. Be
-              among the first to experience the next generation of RPG gaming.
+      <!-- Features: alternating cinematic rows with looping in-game footage -->
+      <section id="features" class="cine-features section-animate">
+        <div class="container">
+          <header class="cine-head">
+            <p class="cine-kicker">Features</p>
+            <h2 class="cine-title">Why play Windhelm?</h2>
+            <p class="cine-lede">
+              A handcrafted RPG built on a world that writes itself — where
+              every choice matters and every adventure is your own.
             </p>
+          </header>
+
+          <article class="cine-row">
+            <div class="cine-row-media">
+              <video class="cine-loop" muted loop playsinline preload="none"
+                poster="media/clips/ridge.webp" data-src="media/clips/ridge.mp4"
+                aria-label="Footage: hero overlooking a procedurally generated valley"></video>
+              <span class="cine-live-tag" aria-hidden="true">In-game</span>
+            </div>
+            <div class="cine-row-body">
+              <span class="cine-row-num">01</span>
+              <h3>Custom Procedural Terrain</h3>
+              <p>
+                Windhelm's world is generated by our own C++ terrain system.
+                Mystical forests, desert ruins and towering cliffs are laid out
+                differently every time, so the map you learn is the map only
+                you will ever walk.
+              </p>
+              <ul class="cine-row-points">
+                <li>Multiple hand-tuned biomes</li>
+                <li>New layout every playthrough</li>
+                <li>Seamless, open exploration</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="cine-row cine-row--flip">
+            <div class="cine-row-media">
+              <video class="cine-loop" muted loop playsinline preload="none"
+                poster="media/clips/cliffs.webp" data-src="media/clips/cliffs.mp4"
+                aria-label="Footage: hero walking along white cliffs"></video>
+              <span class="cine-live-tag" aria-hidden="true">In-game</span>
+            </div>
+            <div class="cine-row-body">
+              <span class="cine-row-num">02</span>
+              <h3>Deep Character Development</h3>
+              <p>
+                Become a legend — or something else entirely. Master unique
+                abilities, forge powerful equipment and shape your hero
+                through the choices you make along the way.
+              </p>
+              <ul class="cine-row-points">
+                <li>Craft weapons and gear</li>
+                <li>Skills that grow with how you play</li>
+                <li>Auto-equip and controller support</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="cine-row">
+            <div class="cine-row-media">
+              <video class="cine-loop" muted loop playsinline preload="none"
+                poster="media/clips/desert.webp" data-src="media/clips/desert.mp4"
+                aria-label="Footage: hero crossing desert dunes"></video>
+              <span class="cine-live-tag" aria-hidden="true">In-game</span>
+            </div>
+            <div class="cine-row-body">
+              <span class="cine-row-num">03</span>
+              <h3>Strategic Combat</h3>
+              <p>
+                Fights reward planning and skill. Read your enemy, time your
+                dodge, lock on and use the terrain to turn a bad encounter
+                into a story worth telling.
+              </p>
+              <ul class="cine-row-points">
+                <li>Directional dodge rolling</li>
+                <li>Bow mechanics and target lock-on</li>
+                <li>Shield bash and stamina management</li>
+              </ul>
+            </div>
+          </article>
+
+          <div class="cine-mini-grid">
+            <article class="cine-mini">
+              <img src="media/4.webp" width="800" height="450" alt="Sunset over pine-covered hills" loading="lazy" />
+              <div class="cine-mini-body">
+                <h3>Story-Driven Experience</h3>
+                <p>Branching storylines, memorable characters and quests that react to what you've done.</p>
+              </div>
+            </article>
+            <article class="cine-mini">
+              <img src="media/5.webp" width="800" height="450" alt="Moonlit forest beneath floating islands" loading="lazy" />
+              <div class="cine-mini-body">
+                <h3>Indie, Through and Through</h3>
+                <p>Lovingly crafted by a husband-and-wife team. Meaningful gameplay first — always.</p>
+              </div>
+            </article>
+            <article class="cine-mini">
+              <img src="media/WindhelmYoutubeBanner.jpg" width="1920" height="1080" alt="Windhelm logo over a windmill and floating islands" loading="lazy" />
+              <div class="cine-mini-body">
+                <h3>Shaped With the Community</h3>
+                <p>Share your stories, give feedback and help decide where Windhelm goes next.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Media gallery -->
+      <section id="media" class="cine-gallery section-animate" aria-labelledby="media-title">
+        <div class="container">
+          <header class="cine-head">
+            <p class="cine-kicker">Media</p>
+            <h2 id="media-title" class="cine-title">Screenshots &amp; clips</h2>
+            <p class="cine-lede">Click any tile to view it full screen.</p>
+          </header>
+          <div class="gallery-grid">
+            <button type="button" class="gallery-tile gallery-tile--wide" data-lightbox-video="media/clips/meadow.mp4" data-lightbox-poster="media/clips/meadow.webp" data-lightbox-caption="Wildflower meadow">
+              <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/meadow.webp" data-src="media/clips/meadow.mp4" aria-hidden="true"></video>
+              <span class="gallery-badge">Clip</span><span class="gallery-label">Wildflower meadow</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/2.webp" data-lightbox-caption="Pine highlands">
+              <img src="media/2.webp" alt="Pine highlands under floating islands" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Pine highlands</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-video="media/clips/river.mp4" data-lightbox-poster="media/clips/river.webp" data-lightbox-caption="Riverbank">
+              <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/river.webp" data-src="media/clips/river.mp4" aria-hidden="true"></video>
+              <span class="gallery-badge">Clip</span><span class="gallery-label">Riverbank</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/3.webp" data-lightbox-caption="Mountain trail">
+              <img src="media/3.webp" alt="Mountain trail through a pine forest" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Mountain trail</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/4.webp" data-lightbox-caption="Golden hour">
+              <img src="media/4.webp" alt="Sunset over pine-covered hills" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Golden hour</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-video="media/clips/forest.mp4" data-lightbox-poster="media/clips/forest.webp" data-lightbox-caption="Willow Wood">
+              <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/forest.webp" data-src="media/clips/forest.mp4" aria-hidden="true"></video>
+              <span class="gallery-badge">Clip</span><span class="gallery-label">Willow Wood</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/5.webp" data-lightbox-caption="Nightfall">
+              <img src="media/5.webp" alt="Moonlit forest beneath floating islands" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Nightfall</span>
+            </button>
+            <button type="button" class="gallery-tile gallery-tile--wide" data-lightbox-img="media/Grasslandoverlook1.webp" data-lightbox-caption="Grassland overlook">
+              <img src="media/Grasslandoverlook1.webp" alt="The hero overlooking a grassland valley" width="800" height="256" loading="lazy" />
+              <span class="gallery-label">Grassland overlook</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wishlist CTA -->
+      <section class="cine-cta section-animate" aria-labelledby="cta-title">
+        <div class="cine-cta-bg" aria-hidden="true">
+          <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/cliffs.webp" data-src="media/clips/cliffs.mp4"></video>
+        </div>
+        <div class="container cine-cta-inner">
+          <p class="cine-kicker">Your legend starts here</p>
+          <h2 id="cta-title" class="cine-title">Ready to begin your adventure?</h2>
+          <p class="cine-lede">
+            Wishlist Windhelm on Steam to be notified at launch — and try the
+            free demo today. Buy once, own it forever, every update included.
+          </p>
+          <div class="hero-cta">
             <a
               href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=features"
               target="_blank"
               rel="noopener noreferrer"
-              class="cta-button primary"
-              style="font-size: 1.2rem; padding: 1rem 2.5rem"
+              class="cta-button primary cine-btn-gold"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                style="margin-right: 0.5rem"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                />
-              </svg>
-              Wishlist on Steam Now
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+              Wishlist on Steam
             </a>
+            <a href="https://discord.gg/PgGA8Zsj4g" target="_blank" rel="noopener noreferrer" class="cta-button secondary cine-btn-ghost">Join the Discord</a>
           </div>
         </div>
       </section>
@@ -2541,7 +2416,7 @@
 
     <!-- Discord Member Count Fetcher -->
     <!-- Scripts -->
-    <script src="script.min.js?v=0d519209" defer></script>
+    <script src="script.min.js?v=eeb299d4" defer></script>
 
     <!-- Gamalytic Wishlist Counter -->
     <!-- Animated Statistics Counter -->
