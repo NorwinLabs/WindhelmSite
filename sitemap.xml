@@ -27,6 +27,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Browser demo -->
+  <url>
+    <loc>https://windhelm.dev/play.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Privacy Policy -->
   <url>
     <loc>https://windhelm.dev/privacy.html</loc>

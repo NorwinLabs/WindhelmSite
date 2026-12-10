@@ -317,6 +317,54 @@ button.cta-button {
 .nav-link.active::after {
   background: var(--cine-gold) !important;
 }
+.nav-soon {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  vertical-align: 2px;
+  color: #1a1206;
+  background: var(--cine-gold);
+}
+.cine-play-link {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.2rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cine-gold-hi);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(232, 180, 90, 0.35);
+  padding-bottom: 2px;
+  animation: cine-rise 1s var(--cine-ease) 0.7s both;
+}
+.cine-play-link span {
+  font-weight: 500;
+  color: rgba(241, 235, 223, 0.65);
+}
+.cine-play-link:hover {
+  border-bottom-color: var(--cine-gold);
+}
+.cine-play-link svg {
+  transition: transform 0.25s var(--cine-ease);
+}
+.cine-play-link:hover svg {
+  transform: translateX(3px);
+}
+.cine-hero .release-date-banner {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
 .nav-wishlist {
   display: inline-flex;
   align-items: center;

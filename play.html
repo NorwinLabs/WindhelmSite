@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- frame-src allows the browser build to be hosted on another origin
+         (e.g. Cloudflare Pages); narrow it to that host once it is known. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; media-src 'self'; connect-src 'self' https://buttondown.com https://www.clarity.ms https://*.clarity.ms; frame-src 'self' https:; worker-src 'self';"
+    />
+    <title>Play in Your Browser | Windhelm®</title>
+    <meta
+      name="description"
+      content="Play the Windhelm demo right in your browser — no download or install. The browser build is coming soon; the free demo is available on Steam today."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://windhelm.dev/play.html" />
+    <link rel="icon" href="media/favicon.png" />
+    <meta name="theme-color" content="#07080c" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://windhelm.dev/play.html" />
+    <meta property="og:title" content="Play Windhelm in Your Browser" />
+    <meta
+      property="og:description"
+      content="The Windhelm demo is coming to the browser — no download, no install. Try the free demo on Steam today."
+    />
+    <meta property="og:image" content="https://windhelm.dev/media/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://windhelm.dev/media/og-image.jpg" />
+
+    <link rel="preload" href="media/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="play.min.css?v=af2d7be6" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="media/apple-touch-icon.png" />
+    <script src="consent.min.js?v=23e4bc5b" defer></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="play-nav">
+      <a href="index.html" class="play-nav-logo">
+        <img src="media/Logo-240.webp" alt="Windhelm home" width="120" height="55" />
+      </a>
+      <a href="index.html" class="play-nav-back">← Back to site</a>
+      <a
+        href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=playnav"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="play-btn play-btn--gold play-btn--sm"
+        >Wishlist</a
+      >
+    </header>
+
+    <!--
+      Set data-build-url to the browser build's URL to switch this page from
+      "coming soon" to a click-to-load player. Leave it empty until then.
+    -->
+    <main id="main" data-build-url="">
+      <section class="play-stage-wrap" aria-labelledby="play-title">
+        <div class="play-head">
+          <p class="play-kicker">Browser demo</p>
+          <h1 id="play-title">Play Windhelm in your browser</h1>
+          <p class="play-lede">
+            No download. No install. Jump straight into the world of Windhelm
+            from any modern desktop browser.
+          </p>
+        </div>
+
+        <div class="play-stage" id="play-stage">
+          <video
+            class="play-stage-bg"
+            muted
+            loop
+            playsinline
+            autoplay
+            preload="metadata"
+            poster="media/clips/hero-reel.webp"
+            aria-hidden="true"
+          >
+            <source src="media/clips/hero-reel-480.mp4" type="video/mp4" />
+          </video>
+          <div class="play-stage-shade" aria-hidden="true"></div>
+
+          <!-- Coming soon (default) -->
+          <div class="play-panel" data-state="soon">
+            <span class="play-status"><i aria-hidden="true"></i>In development</span>
+            <h2>Coming soon to your browser</h2>
+            <p>
+              We're bringing the demo to the web. Until then, the full free
+              demo is available on Steam right now.
+            </p>
+            <div class="play-actions">
+              <a
+                href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=playpage"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="play-btn play-btn--gold"
+                >Get the free demo on Steam</a
+              >
+              <a href="#notify" class="play-btn play-btn--ghost">Notify me</a>
+            </div>
+          </div>
+
+          <!-- Ready: shown once data-build-url is set -->
+          <div class="play-panel" data-state="ready" hidden>
+            <button type="button" class="play-launch" id="play-launch" aria-describedby="play-launch-note">
+              <span class="play-launch-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              Play the demo
+            </button>
+            <p id="play-launch-note" class="play-note">
+              The first launch downloads the game, which can take a few minutes.
+              Later visits load faster.
+            </p>
+          </div>
+
+          <!-- Unsupported device/browser -->
+          <div class="play-panel" data-state="unsupported" hidden>
+            <span class="play-status play-status--warn"><i aria-hidden="true"></i>Desktop only</span>
+            <h2>Best played on a desktop browser</h2>
+            <p data-unsupported-reason>
+              The browser demo needs a desktop or laptop with a recent version
+              of Chrome, Edge or Firefox.
+            </p>
+            <div class="play-actions">
+              <a
+                href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=playpage"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="play-btn play-btn--gold"
+                >Get the demo on Steam</a
+              >
+            </div>
+          </div>
+
+          <!-- Playing: the build is loaded into this frame -->
+          <div class="play-frame" hidden>
+            <iframe
+              id="play-iframe"
+              title="Windhelm browser demo"
+              allow="fullscreen; gamepad; autoplay; cross-origin-isolated"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="play-toolbar" hidden>
+            <button type="button" class="play-tool" id="play-fullscreen">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+              Fullscreen
+            </button>
+            <button type="button" class="play-tool" id="play-exit">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              Quit
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="play-info" aria-label="About the browser demo">
+        <article class="play-card">
+          <h3>What you'll need</h3>
+          <ul>
+            <li>A desktop or laptop computer</li>
+            <li>A recent Chrome, Edge or Firefox</li>
+            <li>Keyboard and mouse, or a controller</li>
+            <li>A steady connection for the first download</li>
+          </ul>
+        </article>
+        <article class="play-card">
+          <h3>Getting around</h3>
+          <dl class="play-keys">
+            <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div>
+            <div><dt><kbd>Mouse</kbd></dt><dd>Look around</dd></div>
+            <div><dt><kbd>Space</kbd> <span>(hold)</span></dt><dd>Climb up ledges</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Pause menu</dd></div>
+          </dl>
+          <p class="play-card-note">The in-game tutorial walks you through the rest.</p>
+        </article>
+        <article class="play-card">
+          <h3>Want the full experience?</h3>
+          <p>
+            The Steam demo runs natively with the best performance and
+            graphics. Wishlist Windhelm to hear the moment it launches.
+          </p>
+          <a
+            href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=playcard"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="play-link"
+            >Open Windhelm on Steam →</a
+          >
+        </article>
+      </section>
+
+      <section class="play-notify" id="notify" aria-labelledby="notify-title">
+        <h2 id="notify-title">Get notified when it's playable</h2>
+        <p>We'll send one email when the browser demo goes live, plus the occasional dev update.</p>
+        <form class="play-form" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="visually-hidden">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="Enter your email" required autocomplete="email" />
+          <button type="submit" class="play-btn play-btn--gold">Notify me</button>
+        </form>
+        <p class="play-form-msg" id="newsletter-message" role="status"></p>
+        <p class="play-fine">Unsubscribe at any time. <a href="privacy.html">Privacy policy</a></p>
+      </section>
+    </main>
+
+    <footer class="play-footer">
+      <p>©<span id="copyright-year">2026</span> <a href="https://norwinlabs.com" rel="noopener">NorwinLabs</a>. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#gameplay">Gameplay</a>
+        <a href="presskit.html">Press kit</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </footer>
+
+    <script src="play.min.js?v=6fb6e2b8" defer></script>
+  </body>
+</html>
