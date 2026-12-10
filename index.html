@@ -144,28 +144,33 @@
           "screenshot": [
                 {
                       "@type": "ImageObject",
-                      "contentUrl": "https://windhelm.dev/media/2.webp",
-                      "caption": "Deep Character Development"
+                      "contentUrl": "https://windhelm.dev/media/shots/crystal-cave.webp",
+                      "caption": "Crystal caverns"
                 },
                 {
                       "@type": "ImageObject",
-                      "contentUrl": "https://windhelm.dev/media/3.webp",
-                      "caption": "Strategic Combat System"
+                      "contentUrl": "https://windhelm.dev/media/shots/dragon-lair.webp",
+                      "caption": "The lair of Omed"
                 },
                 {
                       "@type": "ImageObject",
-                      "contentUrl": "https://windhelm.dev/media/4.webp",
-                      "caption": "Story-Driven Experience"
+                      "contentUrl": "https://windhelm.dev/media/shots/sunlit-valley.webp",
+                      "caption": "Sunlit valley"
                 },
                 {
                       "@type": "ImageObject",
-                      "contentUrl": "https://windhelm.dev/media/5.webp",
-                      "caption": "Indie Development Team"
+                      "contentUrl": "https://windhelm.dev/media/shots/night-camp.webp",
+                      "caption": "Night camp with a companion"
                 },
                 {
                       "@type": "ImageObject",
-                      "contentUrl": "https://windhelm.dev/media/Grasslandoverlook1.webp",
-                      "caption": "Custom C++ Procedural Terrain System"
+                      "contentUrl": "https://windhelm.dev/media/shots/tavern.webp",
+                      "caption": "The tavern"
+                },
+                {
+                      "@type": "ImageObject",
+                      "contentUrl": "https://windhelm.dev/media/shots/dune-sea.webp",
+                      "caption": "Dune sea"
                 }
           ]
     }
@@ -1332,9 +1337,8 @@
 
           <article class="cine-row">
             <div class="cine-row-media">
-              <video class="cine-loop" muted loop playsinline preload="none"
-                poster="media/clips/desert.webp" data-src="media/clips/desert.mp4"
-                aria-label="Footage: hero crossing desert dunes"></video>
+              <img src="media/shots/dragon-lair.webp" width="1600" height="900"
+                alt="A bone dragon looming over a skull-strewn lair" loading="lazy" />
               <span class="cine-live-tag" aria-hidden="true">In-game</span>
             </div>
             <div class="cine-row-body">
@@ -1348,21 +1352,21 @@
               <ul class="cine-row-points">
                 <li>Directional dodge rolling</li>
                 <li>Bow mechanics and target lock-on</li>
-                <li>Shield bash and stamina management</li>
+                <li>Dungeons guarded by bosses like Omed</li>
               </ul>
             </div>
           </article>
 
           <div class="cine-mini-grid">
             <article class="cine-mini">
-              <img src="media/4.webp" width="800" height="450" alt="Sunset over pine-covered hills" loading="lazy" />
+              <img src="media/shots/night-camp-800.webp" width="800" height="450" alt="The hero and companion at a campfire at night" loading="lazy" />
               <div class="cine-mini-body">
                 <h3>Story-Driven Experience</h3>
-                <p>Branching storylines, memorable characters and quests that react to what you've done.</p>
+                <p>Branching storylines, a companion at your side and quests that react to what you've done.</p>
               </div>
             </article>
             <article class="cine-mini">
-              <img src="media/5.webp" width="800" height="450" alt="Moonlit forest beneath floating islands" loading="lazy" />
+              <img src="media/shots/tavern-800.webp" width="800" height="450" alt="Two adventurers inside a candlelit tavern" loading="lazy" />
               <div class="cine-mini-body">
                 <h3>Indie, Through and Through</h3>
                 <p>Lovingly crafted by a husband-and-wife team. Meaningful gameplay first — always.</p>
@@ -1388,37 +1392,61 @@
             <p class="cine-lede">Click any tile to view it full screen.</p>
           </header>
           <div class="gallery-grid">
-            <button type="button" class="gallery-tile gallery-tile--wide" data-lightbox-video="media/clips/meadow.mp4" data-lightbox-poster="media/clips/meadow.webp" data-lightbox-caption="Wildflower meadow">
+            <button type="button" class="gallery-tile gallery-tile--wide" data-lightbox-img="media/shots/crystal-cave.webp" data-lightbox-caption="Crystal caverns">
+              <img src="media/shots/crystal-cave.webp" alt="The hero exploring a glowing crystal cave" width="1600" height="900" loading="lazy" />
+              <span class="gallery-label">Crystal caverns</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/shots/dragon-lair.webp" data-lightbox-caption="The lair of Omed">
+              <img src="media/shots/dragon-lair-800.webp" alt="A bone dragon looming over a skull-strewn lair" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">The lair of Omed</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/shots/sunlit-valley.webp" data-lightbox-caption="Sunlit valley">
+              <img src="media/shots/sunlit-valley-800.webp" alt="A grassy valley with mountains and sky islands, with the game HUD" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Sunlit valley</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-video="media/clips/meadow.mp4" data-lightbox-poster="media/clips/meadow.webp" data-lightbox-caption="Wildflower meadow">
               <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/meadow.webp" data-src="media/clips/meadow.mp4" aria-hidden="true"></video>
               <span class="gallery-badge">Clip</span><span class="gallery-label">Wildflower meadow</span>
             </button>
-            <button type="button" class="gallery-tile" data-lightbox-img="media/2.webp" data-lightbox-caption="Pine highlands">
-              <img src="media/2.webp" alt="Pine highlands under floating islands" width="800" height="450" loading="lazy" />
-              <span class="gallery-label">Pine highlands</span>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/shots/night-camp.webp" data-lightbox-caption="Night camp">
+              <img src="media/shots/night-camp-800.webp" alt="The hero and companion at a campfire under floating islands at night" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Night camp</span>
             </button>
-            <button type="button" class="gallery-tile" data-lightbox-video="media/clips/river.mp4" data-lightbox-poster="media/clips/river.webp" data-lightbox-caption="Riverbank">
-              <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/river.webp" data-src="media/clips/river.mp4" aria-hidden="true"></video>
-              <span class="gallery-badge">Clip</span><span class="gallery-label">Riverbank</span>
+            <button type="button" class="gallery-tile gallery-tile--wide" data-lightbox-img="media/shots/tavern.webp" data-lightbox-caption="The tavern">
+              <img src="media/shots/tavern.webp" alt="Two adventurers inside a candlelit tavern" width="1600" height="900" loading="lazy" />
+              <span class="gallery-label">The tavern</span>
             </button>
-            <button type="button" class="gallery-tile" data-lightbox-img="media/3.webp" data-lightbox-caption="Mountain trail">
-              <img src="media/3.webp" alt="Mountain trail through a pine forest" width="800" height="450" loading="lazy" />
-              <span class="gallery-label">Mountain trail</span>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/shots/companion.webp" data-lightbox-caption="Travelling with Robin">
+              <img src="media/shots/companion-800.webp" alt="The companion Robin walking through tall grass" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Travelling with Robin</span>
             </button>
-            <button type="button" class="gallery-tile" data-lightbox-img="media/4.webp" data-lightbox-caption="Golden hour">
-              <img src="media/4.webp" alt="Sunset over pine-covered hills" width="800" height="450" loading="lazy" />
-              <span class="gallery-label">Golden hour</span>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/shots/dune-sea.webp" data-lightbox-caption="Dune sea">
+              <img src="media/shots/dune-sea-800.webp" alt="The hero running across desert dunes under floating islands" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Dune sea</span>
             </button>
             <button type="button" class="gallery-tile" data-lightbox-video="media/clips/forest.mp4" data-lightbox-poster="media/clips/forest.webp" data-lightbox-caption="Willow Wood">
               <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/forest.webp" data-src="media/clips/forest.mp4" aria-hidden="true"></video>
               <span class="gallery-badge">Clip</span><span class="gallery-label">Willow Wood</span>
             </button>
-            <button type="button" class="gallery-tile" data-lightbox-img="media/5.webp" data-lightbox-caption="Nightfall">
-              <img src="media/5.webp" alt="Moonlit forest beneath floating islands" width="800" height="450" loading="lazy" />
-              <span class="gallery-label">Nightfall</span>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/shots/ledge-climb.webp" data-lightbox-caption="Ledge climbing">
+              <img src="media/shots/ledge-climb-800.webp" alt="The hero pulling himself up a grassy ledge" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Ledge climbing</span>
             </button>
-            <button type="button" class="gallery-tile gallery-tile--wide" data-lightbox-img="media/Grasslandoverlook1.webp" data-lightbox-caption="Grassland overlook">
-              <img src="media/Grasslandoverlook1.webp" alt="The hero overlooking a grassland valley" width="800" height="256" loading="lazy" />
-              <span class="gallery-label">Grassland overlook</span>
+            <button type="button" class="gallery-tile" data-lightbox-video="media/clips/river.mp4" data-lightbox-poster="media/clips/river.webp" data-lightbox-caption="Riverbank">
+              <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/river.webp" data-src="media/clips/river.mp4" aria-hidden="true"></video>
+              <span class="gallery-badge">Clip</span><span class="gallery-label">Riverbank</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/shots/jail.webp" data-lightbox-caption="The jail">
+              <img src="media/shots/jail-800.webp" alt="Two characters in a torch-lit stone jail" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">The jail</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-img="media/shots/inventory.webp" data-lightbox-caption="Inventory">
+              <img src="media/shots/inventory-800.webp" alt="The inventory screen with equipment slots and gear" width="800" height="450" loading="lazy" />
+              <span class="gallery-label">Inventory</span>
+            </button>
+            <button type="button" class="gallery-tile" data-lightbox-video="media/clips/cliffs.mp4" data-lightbox-poster="media/clips/cliffs.webp" data-lightbox-caption="White cliffs">
+              <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/cliffs.webp" data-src="media/clips/cliffs.mp4" aria-hidden="true"></video>
+              <span class="gallery-badge">Clip</span><span class="gallery-label">White cliffs</span>
             </button>
           </div>
         </div>
