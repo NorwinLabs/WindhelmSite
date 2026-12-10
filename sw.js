@@ -2,12 +2,12 @@
 // HTML: network-first (so updates ship immediately)
 // Static same-origin assets: cache-first (they carry ?v= cache busters)
 
-const CACHE_NAME = "windhelm-cd0b58ab";
+const CACHE_NAME = "windhelm-4d112efc";
 
 // Core assets to cache on install
 const PRECACHE_ASSETS = [
   "/",
-  "/styles.min.css?v=3294e6cf",
+  "/styles.min.css?v=ca106a99",
   "/script.min.js?v=eeb299d4",
   "/media/Logo.webp",
   "/media/favicon.png",
