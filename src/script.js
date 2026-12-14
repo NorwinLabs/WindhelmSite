@@ -1067,7 +1067,7 @@ if ("serviceWorker" in navigator) {
       capEl.textContent = t.getAttribute("data-lightbox-caption") || "";
     }
     function open(trigger) {
-      var gallery = trigger.closest(".gallery-grid");
+      var gallery = trigger.closest(".gallery-grid, [data-lightbox-group]");
       group = gallery
         ? Array.prototype.slice.call(
             gallery.querySelectorAll("[data-lightbox-img], [data-lightbox-video]"),
