@@ -896,7 +896,7 @@
 
     <!-- Full stylesheet is render-blocking on purpose: loading it async made the
          unstyled page jump when it arrived (CLS ~1.6). -->
-    <link rel="stylesheet" href="styles.min.css?v=07660d51" />
+    <link rel="stylesheet" href="styles.min.css?v=28340352" />
 
     <!-- Click tracking (sent to Microsoft Clarity as custom events) -->
     <script>
@@ -1524,55 +1524,124 @@
         </div>
       </section>
 
-      <!-- Roadmap -->
-      <section id="roadmap" class="cine-roadmap section-animate" aria-labelledby="roadmap-title">
+      <!-- Timeline: how the game has changed, then what comes next -->
+      <section id="roadmap" class="cine-journey section-animate" aria-labelledby="roadmap-title">
         <div class="container">
           <header class="cine-head">
-            <p class="cine-kicker">Roadmap</p>
-            <h2 class="cine-title" id="roadmap-title">The road ahead</h2>
+            <p class="cine-kicker">Timeline</p>
+            <h2 class="cine-title" id="roadmap-title">The journey so far</h2>
             <p class="cine-lede">
-              Where Windhelm is today and what comes next. Dates firm up as we
-              get closer, so follow along on Discord for the latest.
+              From a sky full of floating rocks to dungeons and dragon lairs.
+              Every image below is an in-game capture from that point in
+              development. Click any of them to see it larger.
             </p>
           </header>
-          <ol class="roadmap">
-            <li class="roadmap-item is-done">
-              <span class="roadmap-dot" aria-hidden="true"></span>
-              <span class="roadmap-status">Released</span>
-              <h3>Free demo on Steam</h3>
-              <p>Explore a procedurally generated world, recruit companions and clear the first dungeons.</p>
+
+          <ol class="journey">
+            <li class="journey-era is-past">
+              <span class="journey-node" aria-hidden="true">I</span>
+              <div class="journey-media" data-lightbox-group>
+              <button type="button" class="journey-lead" data-lightbox-img="media/history/proto-meadow.webp" data-lightbox-caption="Early prototype — Pine meadow under floating rocks">
+                <img src="media/history/proto-meadow-640.webp" alt="Pine meadow under floating rocks" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              <div class="journey-thumbs">
+              <button type="button" class="journey-thumb" data-lightbox-img="media/history/proto-island.webp" data-lightbox-caption="Early prototype — First key art: the floating island">
+                <img src="media/history/proto-island-640.webp" alt="First key art: the floating island" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="journey-thumb" data-lightbox-img="media/history/proto-sunset.webp" data-lightbox-caption="Early prototype — Sunset over the pines">
+                <img src="media/history/proto-sunset-640.webp" alt="Sunset over the pines" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="journey-thumb" data-lightbox-img="media/history/proto-night.webp" data-lightbox-caption="Early prototype — Night in the early build">
+                <img src="media/history/proto-night-640.webp" alt="Night in the early build" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              </div>
+              </div>
+              <div class="journey-card">
+                <p class="journey-tag">Chapter I · Early prototype</p>
+                <h3>Pine forests &amp; floating rocks</h3>
+                <p>The first builds were all about the sky: bright, stylised pine forests under mountain backdrops, with chunks of rock drifting overhead. Our first key art put the adventure on a floating island with a windmill, an idea that lives on in the demo, which still opens with a leap off an island.</p>
+                <ul class="journey-chips"><li>Stylised pine forests</li><li>Floating rocks</li><li>First key art</li></ul>
+              </div>
             </li>
-            <li class="roadmap-item is-done">
-              <span class="roadmap-dot" aria-hidden="true"></span>
-              <span class="roadmap-status">Released</span>
-              <h3>A world of biomes</h3>
-              <p>Grasslands, forests, rivers, desert dunes and white cliffs, with caves and dungeons below.</p>
+            <li class="journey-era is-past">
+              <span class="journey-node" aria-hidden="true">II</span>
+              <div class="journey-media" data-lightbox-group>
+              <button type="button" class="journey-lead" data-lightbox-img="media/history/beta-hills.webp" data-lightbox-caption="Beta 1.5.1 — Rolling hills">
+                <img src="media/history/beta-hills-640.webp" alt="Rolling hills" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              <div class="journey-thumbs">
+              <button type="button" class="journey-thumb" data-lightbox-img="media/history/beta-willows.webp" data-lightbox-caption="Beta 1.5.1 — Willow forest">
+                <img src="media/history/beta-willows-640.webp" alt="Willow forest" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="journey-thumb" data-lightbox-img="media/history/beta-dunes.webp" data-lightbox-caption="Beta 1.5.1 — Desert dunes">
+                <img src="media/history/beta-dunes-640.webp" alt="Desert dunes" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="journey-thumb" data-lightbox-img="media/history/beta-cliffs.webp" data-lightbox-caption="Beta 1.5.1 — White cliffs above the forest">
+                <img src="media/history/beta-cliffs-640.webp" alt="White cliffs above the forest" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              </div>
+              </div>
+              <div class="journey-card">
+                <p class="journey-tag">Chapter II · Beta 1.5.1</p>
+                <h3>A hero and a world of biomes</h3>
+                <p>By Beta 1.5.1 the hero had a proper outfit and the world had split into distinct biomes, all generated fresh each playthrough: rolling hills, willow forests, desert dunes and white cliffs. Every capture still carried its "Work in Progress" watermark.</p>
+                <ul class="journey-chips"><li>Rolling hills</li><li>Willow forests</li><li>Desert dunes</li><li>White cliffs</li></ul>
+                <a class="journey-link" href="world.html#progress">Compare then &amp; now with the slider →</a>
+              </div>
             </li>
-            <li class="roadmap-item is-now">
-              <span class="roadmap-dot" aria-hidden="true"></span>
-              <span class="roadmap-status">In progress</span>
-              <h3>Demo update</h3>
-              <p>Arriving <span data-demo-date>December 31, 2026</span>. Fixes, polish and new content shaped by player feedback.</p>
-            </li>
-            <li class="roadmap-item">
-              <span class="roadmap-dot" aria-hidden="true"></span>
-              <span class="roadmap-status">Next</span>
-              <h3>Browser demo</h3>
-              <p>Play Windhelm right here on windhelm.dev, no download needed. <a href="play.html">Learn more</a></p>
-            </li>
-            <li class="roadmap-item">
-              <span class="roadmap-dot" aria-hidden="true"></span>
-              <span class="roadmap-status">Later</span>
-              <h3>Full release on Steam</h3>
-              <p>Date to be announced. Buy once, with free content updates for life.</p>
-            </li>
-            <li class="roadmap-item">
-              <span class="roadmap-dot" aria-hidden="true"></span>
-              <span class="roadmap-status">Later</span>
-              <h3>Console launch</h3>
-              <p>PlayStation 5, Xbox Series X|S and Nintendo Switch 2. Date to be announced.</p>
+            <li class="journey-era is-now">
+              <span class="journey-node" aria-hidden="true">III</span>
+              <div class="journey-media" data-lightbox-group>
+              <button type="button" class="journey-lead" data-lightbox-img="media/shots/crystal-cave.webp" data-lightbox-caption="Q4-26 Tech Demo — Crystal cave">
+                <img src="media/shots/crystal-cave-800.webp" alt="Crystal cave" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              <div class="journey-thumbs">
+              <button type="button" class="journey-thumb" data-lightbox-img="media/shots/dragon-lair.webp" data-lightbox-caption="Q4-26 Tech Demo — Omed's lair">
+                <img src="media/shots/dragon-lair-800.webp" alt="Omed's lair" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="journey-thumb" data-lightbox-img="media/shots/companion.webp" data-lightbox-caption="Q4-26 Tech Demo — Travelling with a companion">
+                <img src="media/shots/companion-800.webp" alt="Travelling with a companion" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              <button type="button" class="journey-thumb" data-lightbox-img="media/shots/tavern.webp" data-lightbox-caption="Q4-26 Tech Demo — The tavern">
+                <img src="media/shots/tavern-800.webp" alt="The tavern" width="640" height="360" loading="lazy" decoding="async" />
+              </button>
+              </div>
+              </div>
+              <div class="journey-card">
+                <p class="journey-tag">Chapter III · Q4-26 Tech Demo · Build 146</p>
+                <h3>Companions, dungeons &amp; bosses</h3>
+                <p>Today's build brings a full quest log and HUD, a companion at your side, glowing crystal caves, dungeons guarded by bosses like Omed, and a tavern to rest in. It's the version in the free demo on Steam right now.</p>
+                <ul class="journey-chips"><li>Companions</li><li>Dungeons &amp; bosses</li><li>Quests &amp; inventory</li><li>Free demo on Steam</li></ul>
+                <span class="journey-here"><span class="journey-here-dot" aria-hidden="true"></span>You are here</span>
+              </div>
             </li>
           </ol>
+
+          <div class="journey-next">
+            <h3 class="journey-next-title">What's next</h3>
+            <ol class="journey-upcoming">
+              <li class="is-soon">
+                <span class="journey-upcoming-status">In progress</span>
+                <h4>Demo update</h4>
+                <p>Arriving <span data-demo-date>December 31, 2026</span>. Fixes, polish and new content shaped by player feedback.</p>
+              </li>
+              <li>
+                <span class="journey-upcoming-status">Next</span>
+                <h4>Browser demo</h4>
+                <p>Play right here on windhelm.dev, no download needed. <a href="play.html">Learn more</a></p>
+              </li>
+              <li>
+                <span class="journey-upcoming-status">Later</span>
+                <h4>Full release on Steam</h4>
+                <p>Date to be announced. Buy once, with free content updates for life.</p>
+              </li>
+              <li>
+                <span class="journey-upcoming-status">Later</span>
+                <h4>Console launch</h4>
+                <p>PlayStation 5, Xbox Series X|S and Nintendo Switch 2. Date to be announced.</p>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -2585,7 +2654,7 @@
 
     <!-- Discord Member Count Fetcher -->
     <!-- Scripts -->
-    <script src="script.min.js?v=e93dbe1c" defer></script>
+    <script src="script.min.js?v=87b383e1" defer></script>
 
     <!-- Gamalytic Wishlist Counter -->
     <!-- Animated Statistics Counter -->
