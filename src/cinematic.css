@@ -1720,6 +1720,26 @@ video:focus-visible {
   gap: 0.6rem;
   margin-top: 0.6rem;
 }
+.journey-more {
+  position: relative;
+}
+.journey-more::after {
+  content: attr(data-more);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--cine-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(8, 7, 5, 0.62);
+  pointer-events: none;
+  z-index: 6;
+}
+.journey-media button[hidden] {
+  display: none;
+}
 .journey-era.is-past .journey-thumb img {
   filter: saturate(0.85);
 }
