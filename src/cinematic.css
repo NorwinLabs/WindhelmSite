@@ -1455,6 +1455,7 @@ main > section[style*="padding: 4rem 0"] svg[style*="#8b5cf6"] {
 #newsletter-email:focus {
   border-color: var(--cine-gold) !important;
   outline: none;
+  box-shadow: 0 0 0 3px rgba(232, 180, 90, 0.3) !important;
 }
 
 /* Footer */
@@ -1511,6 +1512,26 @@ body .wh-consent button.wh-secondary {
 .cine-world-link {
   animation: none;
   margin-bottom: 0;
+}
+
+/* Skip link: dark text on the gold primary colour (white failed contrast). */
+.skip-link {
+  color: #1a1206;
+}
+
+/* Keyboard focus: a clear gold ring everywhere in the header and forms. */
+.header a:focus-visible,
+.social-link:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--cine-gold);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+input:focus-visible,
+textarea:focus-visible,
+video:focus-visible {
+  outline: 2px solid var(--cine-gold);
+  outline-offset: 2px;
 }
 
 /* ---------- Countdown ---------- */

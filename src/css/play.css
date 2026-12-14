@@ -613,3 +613,9 @@ body .wh-consent button.wh-secondary {
   color: var(--text);
   border-color: rgba(241, 235, 223, 0.25);
 }
+
+video:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

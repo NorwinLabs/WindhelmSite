@@ -896,7 +896,7 @@
 
     <!-- Full stylesheet is render-blocking on purpose: loading it async made the
          unstyled page jump when it arrived (CLS ~1.6). -->
-    <link rel="stylesheet" href="styles.min.css?v=1d98c254" />
+    <link rel="stylesheet" href="styles.min.css?v=07660d51" />
 
     <!-- Click tracking (sent to Microsoft Clarity as custom events) -->
     <script>
@@ -1104,7 +1104,7 @@
               <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
             </svg>
             <span id="release-date">Demo Update Coming End of Q4 2026 — December 31, 2026</span>
-            <span class="cine-countdown" id="release-countdown" hidden></span>
+            <span class="cine-countdown" id="release-countdown" role="timer" aria-live="off" hidden></span>
           </div>
           <p class="cine-social-proof">
             Join 1,600+ players who have already wishlisted Windhelm<span data-discord-live hidden>
