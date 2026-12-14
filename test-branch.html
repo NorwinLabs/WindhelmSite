@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; media-src 'self'; connect-src 'self' https://www.clarity.ms https://*.clarity.ms; worker-src 'self';"
+    />
+    <title>Join the Demo Test Branch | Windhelm®</title>
+    <meta
+      name="description"
+      content="How to switch the Windhelm demo on Steam to the private demotest branch and play the newest test build."
+    />
+    <!-- Linked from the site for testers, but kept out of search results. -->
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://windhelm.dev/test-branch.html" />
+    <link rel="icon" href="media/favicon.png" />
+    <meta name="theme-color" content="#07080c" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://windhelm.dev/test-branch.html" />
+    <meta property="og:title" content="Join the Windhelm Demo Test Branch" />
+    <meta property="og:description" content="Play the newest Windhelm test build on Steam in four steps." />
+    <meta property="og:image" content="https://windhelm.dev/media/og-play.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://windhelm.dev/media/og-play.jpg" />
+
+    <link rel="preload" href="media/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="test-branch.min.css?v=25171bf1" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="media/apple-touch-icon.png" />
+    <script src="consent.min.js?v=23e4bc5b" defer></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="tb-nav">
+      <a href="index.html" class="tb-nav-logo">
+        <img src="media/Logo-240.webp" alt="Windhelm home" width="120" height="55" />
+      </a>
+      <a href="index.html" class="tb-nav-back">← Back to site</a>
+      <a
+        href="https://discord.gg/PgGA8Zsj4g"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tb-btn tb-btn--ghost tb-btn--sm"
+        >Report a bug</a
+      >
+    </header>
+
+    <main id="main">
+      <section class="tb-hero" aria-labelledby="tb-title">
+        <p class="tb-kicker">For testers</p>
+        <h1 id="tb-title">Join the demo test branch</h1>
+        <p class="tb-lede">
+          The Windhelm demo on Steam has a private test branch called
+          <strong>demotest</strong>. It gets the newest changes before they
+          reach the public demo. Setting it up takes about five minutes.
+        </p>
+
+        <div class="tb-code">
+          <div>
+            <span class="tb-code-label">Access code</span>
+            <code id="tb-code">windhelmdemotest</code>
+          </div>
+          <button type="button" class="tb-btn tb-btn--gold tb-btn--sm" data-copy="#tb-code">Copy code</button>
+        </div>
+        <p class="tb-copied" role="status" aria-live="polite"></p>
+
+        <p class="tb-warn">
+          <strong>Heads up:</strong> test builds are work in progress. Expect
+          bugs, unfinished features and the odd crash, and please tell us what
+          you find in <a href="https://discord.gg/PgGA8Zsj4g" target="_blank" rel="noopener noreferrer">our Discord</a>.
+        </p>
+      </section>
+
+      <ol class="tb-steps">
+        <li class="tb-step">
+          <div class="tb-step-text">
+            <p class="tb-step-num">Step 1</p>
+            <h2>Install the Windhelm demo</h2>
+            <p>You need the free demo installed before you can switch it to the test branch.</p>
+            <ol>
+              <li>Open Steam and click <b>Store</b>.</li>
+              <li>Search for <b>Windhelm</b> and open the Windhelm page.</li>
+              <li>Scroll down to <b>Download Windhelm Demo</b> and click <b>Download Demo</b>.</li>
+              <li>Click <b>Install</b> and wait for the download to finish.</li>
+            </ol>
+            <a
+              class="tb-link"
+              href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=testbranch"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Open Windhelm on Steam →</a
+            >
+          </div>
+          <figure class="tb-step-img">
+            <img src="media/guide/step1-store.webp" alt="Illustration: search the Steam Store for Windhelm, then click Download Demo" width="1600" height="934" loading="lazy" decoding="async" />
+          </figure>
+        </li>
+
+        <li class="tb-step">
+          <div class="tb-step-text">
+            <p class="tb-step-num">Step 2</p>
+            <h2>Open the demo's Properties</h2>
+            <p>The test branch is set on the <b>demo</b>, not on the main Windhelm game.</p>
+            <ol>
+              <li>Click <b>Library</b> at the top of Steam.</li>
+              <li>In the game list on the left, click <b>Windhelm Demo</b>.</li>
+              <li>Click the <b>gear icon</b> on the right, just below the banner, and choose <b>Properties…</b></li>
+              <li>Click <b>Game Versions &amp; Betas</b> in the left menu.</li>
+            </ol>
+            <p class="tb-tip">Shortcut: right-click <b>Windhelm Demo</b> in the game list and choose <b>Properties…</b></p>
+          </div>
+          <figure class="tb-step-img">
+            <img src="media/guide/step2-properties.webp" alt="Illustration: select Windhelm Demo in the Library, click the gear icon, then Properties" width="1600" height="934" loading="lazy" decoding="async" />
+          </figure>
+        </li>
+
+        <li class="tb-step">
+          <div class="tb-step-text">
+            <p class="tb-step-num">Step 3</p>
+            <h2>Enter the access code</h2>
+            <ol>
+              <li>At the bottom of <b>Game Versions &amp; Betas</b>, find <b>Private Versions</b> and its text box.</li>
+              <li>Type <code>windhelmdemotest</code>: one word, all lowercase, no spaces.</li>
+              <li>Press <b>Enter</b>, or click <b>Check Code</b>.</li>
+            </ol>
+            <p>A message confirms the code worked, and <b>demotest</b> appears in the list of versions.</p>
+            <p class="tb-tip">The code is <code>windhelmdemotest</code>. The branch it unlocks is called <b>demotest</b>.</p>
+          </div>
+          <figure class="tb-step-img">
+            <img src="media/guide/step3-code.webp" alt="Illustration: open Game Versions and Betas and type windhelmdemotest under Private Versions" width="1600" height="934" loading="lazy" decoding="async" />
+          </figure>
+        </li>
+
+        <li class="tb-step">
+          <div class="tb-step-text">
+            <p class="tb-step-num">Step 4</p>
+            <h2>Switch to demotest and play</h2>
+            <ol>
+              <li>If it is not already selected, pick <b>demotest</b> in the version list.</li>
+              <li>Close the Properties window. Steam starts downloading the test build.</li>
+              <li>When the update finishes, click <b>Play</b>.</li>
+            </ol>
+            <p>You are now on the newest test build. Steam updates it on its own whenever a new one is uploaded.</p>
+          </div>
+          <figure class="tb-step-img">
+            <img src="media/guide/step4-branch.webp" alt="Illustration: select demotest and Steam downloads the test build" width="1600" height="934" loading="lazy" decoding="async" />
+          </figure>
+        </li>
+      </ol>
+      <p class="tb-fine">The pictures are illustrations. Your Steam window may look slightly different.</p>
+
+      <section class="tb-help" aria-labelledby="tb-help-title">
+        <h2 id="tb-help-title">If something goes wrong</h2>
+        <dl class="tb-faq">
+          <div>
+            <dt>There is no Download Demo box on the store page</dt>
+            <dd>Make sure you are on the Windhelm store page itself, then scroll further down. The box sits above the game's description.</dd>
+          </div>
+          <div>
+            <dt>Windhelm Demo is not in my Library</dt>
+            <dd>Wait for the install to finish, then type <b>Windhelm</b> in the Library search box.</dd>
+          </div>
+          <div>
+            <dt>The code is not accepted</dt>
+            <dd>Retype it in lowercase with no spaces, and check you are in the <b>demo's</b> Properties, not the full game's.</dd>
+          </div>
+          <div>
+            <dt>No download starts after switching</dt>
+            <dd>Restart Steam. The update then shows up in <b>Downloads</b>.</dd>
+          </div>
+          <div>
+            <dt>I want to go back to the normal demo</dt>
+            <dd>Open <b>Game Versions &amp; Betas</b> again and select <b>Public</b> (the default). Steam downloads the normal demo again.</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="tb-footer">
+      <p>©<span id="copyright-year">2026</span> <a href="https://norwinlabs.com" rel="noopener">NorwinLabs</a>. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="play.html">Play</a>
+        <a href="presskit.html">Press kit</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </footer>
+
+    <script src="test-branch.min.js?v=deb32586" defer></script>
+  </body>
+</html>
