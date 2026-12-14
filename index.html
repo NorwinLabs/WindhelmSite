@@ -882,7 +882,7 @@
 
     <!-- Full stylesheet is render-blocking on purpose: loading it async made the
          unstyled page jump when it arrived (CLS ~1.6). -->
-    <link rel="stylesheet" href="styles.min.css?v=ca106a99" />
+    <link rel="stylesheet" href="styles.min.css?v=4728479f" />
 
     <!-- Click tracking (sent to Microsoft Clarity as custom events) -->
     <script>
@@ -1070,14 +1070,14 @@
             <button
               type="button"
               class="cta-button secondary cine-btn-ghost"
-              data-lightbox-video="media/HeroVideoWorld.mp4"
-              data-lightbox-poster="media/clips/hero-reel.webp"
-              data-lightbox-caption="Windhelm — in-game world footage"
+              data-lightbox-video="media/trailer.mp4"
+              data-lightbox-poster="media/trailer-poster.webp"
+              data-lightbox-caption="Windhelm — gameplay trailer"
             >
               <span class="cine-play-dot" aria-hidden="true">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </span>
-              Watch Gameplay
+              Watch Trailer
             </button>
           </div>
           <a href="play.html" class="cine-play-link">
@@ -1089,7 +1089,8 @@
               <rect x="3" y="6" width="18" height="15" rx="2" stroke="currentColor" stroke-width="2" />
               <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
             </svg>
-            <span id="release-date">Demo Update Coming End of Q3 2026 — September 30, 2026</span>
+            <span id="release-date">Demo Update Coming End of Q4 2026 — December 31, 2026</span>
+            <span class="cine-countdown" id="release-countdown" hidden></span>
           </div>
           <p class="cine-social-proof">
             Join 1,600+ players who have already wishlisted Windhelm
@@ -1197,6 +1198,26 @@
           </ul>
         </div>
       </div>
+
+      <!-- Trailer -->
+      <section id="trailer" class="cine-trailer section-animate" aria-labelledby="trailer-title">
+        <div class="container">
+          <header class="cine-head">
+            <p class="cine-kicker">Trailer</p>
+            <h2 class="cine-title" id="trailer-title">See the world in motion</h2>
+          </header>
+          <div class="cine-trailer-frame">
+            <video id="trailer-video" preload="none" playsinline muted poster="media/trailer-poster.webp"
+              aria-label="Windhelm gameplay trailer"></video>
+            <button type="button" class="cine-trailer-play" id="trailer-play" aria-label="Play the Windhelm trailer">
+              <span class="cine-trailer-play-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="cine-trailer-play-label">Play trailer <span>0:53</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
 
       <!-- Gameplay showcase: biome switcher over real in-game footage -->
       <section id="gameplay" class="cine-showcase section-animate" aria-labelledby="gameplay-title">
@@ -1481,6 +1502,58 @@
             </a>
             <a href="https://discord.gg/PgGA8Zsj4g" target="_blank" rel="noopener noreferrer" class="cta-button secondary cine-btn-ghost">Join the Discord</a>
           </div>
+        </div>
+      </section>
+
+      <!-- Roadmap -->
+      <section id="roadmap" class="cine-roadmap section-animate" aria-labelledby="roadmap-title">
+        <div class="container">
+          <header class="cine-head">
+            <p class="cine-kicker">Roadmap</p>
+            <h2 class="cine-title" id="roadmap-title">The road ahead</h2>
+            <p class="cine-lede">
+              Where Windhelm is today and what comes next. Dates firm up as we
+              get closer, so follow along on Discord for the latest.
+            </p>
+          </header>
+          <ol class="roadmap">
+            <li class="roadmap-item is-done">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <span class="roadmap-status">Released</span>
+              <h3>Free demo on Steam</h3>
+              <p>Explore a procedurally generated world, recruit companions and clear the first dungeons.</p>
+            </li>
+            <li class="roadmap-item is-done">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <span class="roadmap-status">Released</span>
+              <h3>A world of biomes</h3>
+              <p>Grasslands, forests, rivers, desert dunes and white cliffs, with caves and dungeons below.</p>
+            </li>
+            <li class="roadmap-item is-now">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <span class="roadmap-status">In progress</span>
+              <h3>Demo update</h3>
+              <p>Arriving <span data-demo-date>December 31, 2026</span>. Fixes, polish and new content shaped by player feedback.</p>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <span class="roadmap-status">Next</span>
+              <h3>Browser demo</h3>
+              <p>Play Windhelm right here on windhelm.dev, no download needed. <a href="play.html">Learn more</a></p>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <span class="roadmap-status">Later</span>
+              <h3>Full release on Steam</h3>
+              <p>Date to be announced. Buy once, with free content updates for life.</p>
+            </li>
+            <li class="roadmap-item">
+              <span class="roadmap-dot" aria-hidden="true"></span>
+              <span class="roadmap-status">Later</span>
+              <h3>Console launch</h3>
+              <p>PlayStation 5, Xbox Series X|S and Nintendo Switch 2. Date to be announced.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -2449,7 +2522,7 @@
 
     <!-- Discord Member Count Fetcher -->
     <!-- Scripts -->
-    <script src="script.min.js?v=eeb299d4" defer></script>
+    <script src="script.min.js?v=acfe2613" defer></script>
 
     <!-- Gamalytic Wishlist Counter -->
     <!-- Animated Statistics Counter -->

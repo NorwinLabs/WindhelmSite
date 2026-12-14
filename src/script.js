@@ -43,6 +43,37 @@ document.getElementById("copyright-year").textContent =
   if (releaseDateElement) {
     releaseDateElement.textContent = `Demo Update Coming End of Q${quarter} ${year} — ${formattedDate}`;
   }
+  document.querySelectorAll("[data-demo-date]").forEach(function (el) {
+    el.textContent = formattedDate;
+  });
+
+  // Live countdown to the end of the quarter (local midnight).
+  const countdownEl = document.getElementById("release-countdown");
+  if (countdownEl) {
+    const target = new Date(year, end.month, end.day, 23, 59, 59).getTime();
+    const pad = (n) => String(n).padStart(2, "0");
+    const tick = () => {
+      const ms = target - Date.now();
+      if (ms <= 0) {
+        countdownEl.hidden = true;
+        return false;
+      }
+      const s = Math.floor(ms / 1000);
+      const d = Math.floor(s / 86400);
+      countdownEl.textContent = `${d}d ${pad(Math.floor((s % 86400) / 3600))}h ${pad(Math.floor((s % 3600) / 60))}m ${pad(s % 60)}s`;
+      countdownEl.setAttribute(
+        "aria-label",
+        `${d} days ${Math.floor((s % 86400) / 3600)} hours remaining`,
+      );
+      countdownEl.hidden = false;
+      return true;
+    };
+    if (tick()) {
+      const timer = setInterval(() => {
+        if (!tick()) clearInterval(timer);
+      }, 1000);
+    }
+  }
 })();
 
 // Fetch and display site version
@@ -1122,4 +1153,22 @@ if ("serviceWorker" in navigator) {
       revealObserver.observe(el);
     });
   }
+})();
+
+// Trailer: click-to-play (loads nothing until asked; 480p on small screens).
+(function () {
+  var video = document.getElementById("trailer-video");
+  var btn = document.getElementById("trailer-play");
+  if (!video || !btn) return;
+  btn.addEventListener("click", function () {
+    var small = window.matchMedia("(max-width: 768px)").matches;
+    video.src = small ? "media/trailer-480.mp4" : "media/trailer.mp4";
+    video.controls = true;
+    video.preload = "auto";
+    btn.hidden = true;
+    video.closest(".cine-trailer-frame").classList.add("is-playing");
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+    video.focus();
+  });
 })();
