@@ -817,6 +817,14 @@ if ("serviceWorker" in navigator) {
     membersElement.textContent = members.toLocaleString();
     onlineElement.textContent = online.toLocaleString();
     if (statsContainer) statsContainer.style.display = "";
+    if (online > 0) {
+      document.querySelectorAll("[data-discord-online]").forEach(function (el) {
+        el.textContent = online.toLocaleString();
+      });
+      document.querySelectorAll("[data-discord-live]").forEach(function (el) {
+        el.hidden = false;
+      });
+    }
   }
 
   function getJson(url) {

@@ -51,6 +51,11 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Windhelm logo over a grassy floating-island landscape" />
     <meta property="og:site_name" content="Windhelm" />
+    <meta property="og:video" content="https://windhelm.dev/media/trailer.mp4" />
+    <meta property="og:video:secure_url" content="https://windhelm.dev/media/trailer.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="1280" />
+    <meta property="og:video:height" content="720" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -89,6 +94,15 @@
           "@type": "VideoGame",
           "name": "Windhelm",
           "alternateName": "Windhelm (video game)",
+          "trailer": {
+            "@type": "VideoObject",
+            "name": "Windhelm — Gameplay Trailer",
+            "description": "In-game footage of Windhelm's procedurally generated world: grasslands, forests, desert dunes, white cliffs, caves and dungeons.",
+            "thumbnailUrl": "https://windhelm.dev/media/trailer-poster.webp",
+            "contentUrl": "https://windhelm.dev/media/trailer.mp4",
+            "uploadDate": "2026-12-14",
+            "duration": "PT53S"
+          },
           "description": "Epic procedurally generated story-driven RPG with dynamic quests, an unexpected hero, and FREE lifetime updates. Infinite replayability where every playthrough tells a unique story.",
           "disambiguatingDescription": "An original indie RPG title developed by NorwinLabs, unrelated to the fictional city of Windhelm in Bethesda's The Elder Scrolls V: Skyrim.",
           "url": "https://windhelm.dev/",
@@ -882,7 +896,7 @@
 
     <!-- Full stylesheet is render-blocking on purpose: loading it async made the
          unstyled page jump when it arrived (CLS ~1.6). -->
-    <link rel="stylesheet" href="styles.min.css?v=4728479f" />
+    <link rel="stylesheet" href="styles.min.css?v=1d98c254" />
 
     <!-- Click tracking (sent to Microsoft Clarity as custom events) -->
     <script>
@@ -1093,7 +1107,8 @@
             <span class="cine-countdown" id="release-countdown" hidden></span>
           </div>
           <p class="cine-social-proof">
-            Join 1,600+ players who have already wishlisted Windhelm
+            Join 1,600+ players who have already wishlisted Windhelm<span data-discord-live hidden>
+            · <span class="cine-online-dot" aria-hidden="true"></span><strong data-discord-online></strong> adventurers online in our Discord</span>
           </p>
 
           <!-- Platform Availability -->
@@ -1230,6 +1245,10 @@
               landscape is rebuilt by Windhelm's custom C++ terrain system on
               each new journey.
             </p>
+            <a href="world.html" class="cine-play-link cine-world-link">
+              Explore every biome <span>— plus wallpapers</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
           </header>
 
           <div class="showcase" data-showcase>
@@ -1558,6 +1577,20 @@
       </section>
 
       <!-- Discord Community Section -->
+      <!-- Player reviews + press quotes (rendered by scripts/update-reviews.js;
+           hidden until there is at least one real quote) -->
+      <section id="reviews" class="cine-reviews section-animate" aria-labelledby="reviews-title">
+        <div class="container">
+          <header class="cine-head">
+            <p class="cine-kicker">Players</p>
+            <h2 class="cine-title" id="reviews-title">What players are saying</h2>
+          </header>
+          <!-- REVIEWS:START -->
+            <!-- No reviews or press quotes yet. -->
+            <!-- REVIEWS:END -->
+        </div>
+      </section>
+
       <section id="discord" class="discord-section section-animate">
         <div class="container">
           <div
@@ -2438,6 +2471,36 @@
               >Contact</a
             >
             <a
+              href="world.html"
+              style="
+                color: #94a3b8;
+                text-decoration: none;
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.07em;
+                font-weight: 600;
+                transition: color 0.2s;
+              "
+              onmouseover="this.style.color = '#e2e8f0'"
+              onmouseout="this.style.color = '#94a3b8'"
+              >Explore the World</a
+            >
+            <a
+              href="#roadmap"
+              style="
+                color: #94a3b8;
+                text-decoration: none;
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.07em;
+                font-weight: 600;
+                transition: color 0.2s;
+              "
+              onmouseover="this.style.color = '#e2e8f0'"
+              onmouseout="this.style.color = '#94a3b8'"
+              >Roadmap</a
+            >
+            <a
               href="presskit.html"
               style="
                 color: #94a3b8;
@@ -2522,7 +2585,7 @@
 
     <!-- Discord Member Count Fetcher -->
     <!-- Scripts -->
-    <script src="script.min.js?v=acfe2613" defer></script>
+    <script src="script.min.js?v=e93dbe1c" defer></script>
 
     <!-- Gamalytic Wishlist Counter -->
     <!-- Animated Statistics Counter -->

@@ -1508,6 +1508,11 @@ body .wh-consent button.wh-secondary {
   border-color: rgba(241, 235, 223, 0.25);
 }
 
+.cine-world-link {
+  animation: none;
+  margin-bottom: 0;
+}
+
 /* ---------- Countdown ---------- */
 .cine-countdown {
   margin-left: 0.6rem;
@@ -1699,6 +1704,69 @@ body .wh-consent button.wh-secondary {
   .cine-trailer-play-icon { width: 72px; height: 72px; }
   .cine-hero .release-date-banner { flex-wrap: wrap; justify-content: center; text-align: center; border-radius: 14px; }
   .cine-countdown { flex-basis: 100%; margin: 0.25rem 0 0; padding: 0; border: 0; }
+}
+
+/* ---------- Reviews / press quotes ---------- */
+.cine-reviews {
+  padding: 6rem 0;
+  background: var(--cine-bg);
+}
+.cine-reviews:not(:has([data-has-quotes])) {
+  display: none;
+}
+.cine-review-summary {
+  text-align: center;
+  margin: -1rem 0 2.5rem;
+  color: var(--cine-body);
+}
+.cine-review-summary strong {
+  color: var(--cine-gold-hi);
+}
+.cine-quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.cine-quote {
+  margin: 0;
+  padding: 1.75rem 1.75rem 1.5rem;
+  border: 1px solid var(--cine-line);
+  border-radius: var(--cine-radius);
+  background: var(--cine-panel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.cine-quote blockquote {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--cine-text);
+}
+.cine-quote--press blockquote {
+  font-family: var(--cine-display);
+  font-size: 1.2rem;
+}
+.cine-quote figcaption {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cine-muted);
+}
+.cine-quote figcaption a {
+  color: var(--cine-gold);
+  text-decoration: none;
+  font-weight: 700;
+}
+.cine-online-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 0.35rem 1px 0.2rem;
+  border-radius: 50%;
+  background: #43b581;
+  box-shadow: 0 0 0 3px rgba(67, 181, 129, 0.2);
 }
 
 /* ---------- Motion preferences ---------- */

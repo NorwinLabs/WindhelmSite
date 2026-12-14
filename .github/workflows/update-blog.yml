@@ -23,17 +23,21 @@ jobs:
           node-version: "20"
 
       - name: Test image extraction
-        run: node --test scripts/update-blog.test.js
+        run: node --test scripts/update-blog.test.js scripts/update-reviews.test.js
 
       - name: Fetch latest Steam News and update index.html
         run: node scripts/update-blog.js
+
+      - name: Refresh Steam reviews and press quotes
+        run: node scripts/update-reviews.js
+        continue-on-error: true
 
       - name: Commit and push changes
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add index.html sitemap.xml
-          git commit -m "chore: refresh blog posts from Steam News [skip ci]" || echo "No changes to commit"
+          git commit -m "chore: refresh blog posts and reviews from Steam [skip ci]" || echo "No changes to commit"
           git push
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

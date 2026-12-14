@@ -27,6 +27,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- World / biomes -->
+  <url>
+    <loc>https://windhelm.dev/world.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Browser demo -->
   <url>
     <loc>https://windhelm.dev/play.html</loc>
