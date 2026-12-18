@@ -1,13 +1,16 @@
 // Cookie consent + analytics loader, shared by every page.
 //
-// Microsoft Clarity (analytics / session replay, sets third-party cookies) is
-// only loaded after the visitor clicks Accept. A browser Global Privacy
+// Google Analytics 4 (page views and traffic sources) and Microsoft Clarity
+// (session replay and heatmaps) both set cookies, so neither is loaded until
+// the visitor clicks Accept. A browser Global Privacy
 // Control or Do Not Track signal counts as Decline and shows no banner.
 // The choice is kept in localStorage; any element with [data-cookie-settings]
 // reopens the banner so it can be changed later.
 (function () {
   var KEY = "wh-consent";
   var CLARITY_ID = "r99n3cjmzk";
+  // GA4 measurement ID ("G-XXXXXXXXXX"). Leave empty to keep GA4 switched off.
+  var GA_ID = "";
 
   function read() {
     try {
@@ -46,9 +49,43 @@
     })(window, document, "clarity", "script", CLARITY_ID);
   }
 
-  function revokeClarity() {
+  function loadGA() {
+    if (!GA_ID || window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    window["ga-disable-" + GA_ID] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+    var t = document.createElement("script");
+    t.async = true;
+    t.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+    document.head.appendChild(t);
+  }
+
+  function loadAnalytics() {
+    loadGA();
+    loadClarity();
+  }
+
+  function revokeAnalytics() {
     if (typeof window.clarity === "function") {
       window.clarity("consent", false); // clears Clarity's cookies
+    }
+    if (GA_ID) {
+      // Stop GA4 sending anything more on this page, and remove its cookies.
+      window["ga-disable-" + GA_ID] = true;
+      var host = location.hostname.replace(/^www\./, "");
+      document.cookie.split(";").forEach(function (c) {
+        var name = c.split("=")[0].trim();
+        if (name === "_ga" || name.indexOf("_ga_") === 0) {
+          ["", "; domain=" + host, "; domain=." + host].forEach(function (d) {
+            document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+          });
+        }
+      });
     }
   }
 
@@ -62,8 +99,8 @@
   function choose(value) {
     write(value);
     closeBanner();
-    if (value === "granted") loadClarity();
-    else revokeClarity();
+    if (value === "granted") loadAnalytics();
+    else revokeAnalytics();
   }
 
   function addStyles() {
@@ -95,7 +132,8 @@
     var p = document.createElement("p");
     p.appendChild(
       document.createTextNode(
-        "We use Microsoft Clarity analytics (cookies) to see how visitors use the site. It only runs if you accept. ",
+        (GA_ID ? "We use Google Analytics and Microsoft Clarity" : "We use Microsoft Clarity analytics") +
+          " (cookies) to see how visitors use the site. It only runs if you accept. ",
       ),
     );
     var link = document.createElement("a");
@@ -136,7 +174,7 @@
   function init() {
     var saved = read();
     if (saved === "granted") {
-      loadClarity();
+      loadAnalytics();
     } else if (saved !== "denied" && !optedOutBySignal()) {
       showBanner();
     }
