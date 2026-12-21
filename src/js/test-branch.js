@@ -11,6 +11,8 @@
       var text = src.textContent.trim();
       var done = function (ok) {
         if (status) status.textContent = ok ? "Copied. Paste it into Steam in step 3." : "Copy failed. Select the code and copy it by hand.";
+        var nudge = document.querySelector("[data-dc-nudge]");
+        if (nudge) nudge.hidden = false;
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });

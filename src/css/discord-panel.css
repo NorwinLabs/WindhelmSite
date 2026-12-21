@@ -1,0 +1,88 @@
+/* Shared "join the Discord" panel and inline nudges, used on world, play
+   and test-branch pages (and styled the same on the homepage). */
+.dc-panel {
+  max-width: 1080px;
+  margin: 4rem auto 0;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(88, 101, 242, 0.18), rgba(88, 101, 242, 0.06));
+  border: 1px solid rgba(88, 101, 242, 0.45);
+  color: #e2e8f0;
+}
+.dc-panel-logo {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #5865f2;
+}
+.dc-panel-text {
+  flex: 1 1 auto;
+}
+.dc-panel h2 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: #fff;
+  margin: 0 0 0.35rem;
+}
+.dc-panel p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+.dc-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  background: #5865f2;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dc-btn:hover {
+  background: #4752c4;
+}
+.dc-btn:focus-visible,
+.dc-nudge a:focus-visible {
+  outline: 3px solid #e8b45a;
+  outline-offset: 3px;
+}
+.dc-nudge {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid #5865f2;
+  background: rgba(88, 101, 242, 0.12);
+  border-radius: 0 8px 8px 0;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+}
+.dc-nudge[hidden] {
+  display: none;
+}
+.dc-nudge a {
+  color: #c7cdff;
+  font-weight: 700;
+}
+@media (max-width: 700px) {
+  .dc-panel {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 3rem 1rem 0;
+    padding: 1.5rem;
+  }
+  .dc-btn {
+    width: 100%;
+  }
+}

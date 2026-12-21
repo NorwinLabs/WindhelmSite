@@ -903,12 +903,12 @@
 
     <!-- Full stylesheet is render-blocking on purpose: loading it async made the
          unstyled page jump when it arrived (CLS ~1.6). -->
-    <link rel="stylesheet" href="styles.min.css?v=ad42397c" />
+    <link rel="stylesheet" href="styles.min.css?v=df644b2a" />
 
 
       <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="media/apple-touch-icon.png" />
-    <script src="consent.min.js?v=de55cf1c" defer></script>
+    <script src="consent.min.js?v=0be9debc" defer></script>
     <script src="motion.min.js?v=6585e705" defer></script>
   </head>
   <body class="glass-theme">
@@ -1210,6 +1210,14 @@
               </span>
               <span class="cine-trailer-play-label">Play trailer <span>0:53</span></span>
             </button>
+            <div class="cine-trailer-end" id="trailer-end" hidden>
+              <p class="cine-trailer-end-kicker">Want to see it first?</p>
+              <p class="cine-trailer-end-title">Testers and early players hang out in our Discord.</p>
+              <div class="cine-trailer-end-actions">
+                <a class="dc-btn" href="https://discord.gg/PgGA8Zsj4g" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+                <button type="button" class="cine-trailer-replay" id="trailer-replay">Watch again</button>
+              </div>
+            </div>
           </div>
           <details class="cine-trailer-desc">
             <summary>Read what happens in the trailer</summary>
@@ -1450,12 +1458,19 @@
                 />
               </svg>
               <h2 class="section-title ix-4">
-                Join Our Community
+                Help shape Windhelm
               </h2>
             </div>
             <p class="section-subtitle ix-4">
-              Connect with fellow adventurers and shape the future of Windhelm.
+              Our Discord is where the game gets made in the open. Here's what you get when you join:
             </p>
+            <ul class="discord-perks">
+              <li><strong>New test builds</strong> Get pinged when a new demo test build goes up.</li>
+              <li><strong>Behind the scenes</strong> Work-in-progress screenshots, often before they reach this site.</li>
+              <li><strong>A direct line</strong> Report bugs and suggest ideas straight to the two developers.</li>
+              <li><strong>A say in what's next</strong> Your feedback helps decide what gets built.</li>
+              <li><strong>Get featured</strong> Share your screenshots. The best ones go on the wall below.</li>
+            </ul>
             
             <!-- Live Discord Stats -->
             <div class="ix-5" id="discord-stats">
@@ -1502,6 +1517,25 @@
               Join Discord
             </a>
           </div>
+        </div>
+      </section>
+
+      <!-- Community screenshot wall (rendered by scripts/community.js from data/community-shots.json) -->
+      <section id="community-shots" class="cs-section section-animate" aria-labelledby="cs-title">
+        <div class="container">
+          <p class="cs-kicker">From the community</p>
+          <h2 id="cs-title" class="cs-title">Shot by our players</h2>
+          <!-- community-shots:start -->
+          <div class="cs-empty">
+            <p class="cs-empty-title">Your screenshot could be the first one here.</p>
+            <ol class="cs-steps">
+              <li>Play the free demo and take a screenshot you're proud of.</li>
+              <li>Post it in our Discord and tell us we can feature it.</li>
+              <li>We add the best ones to this wall, with your name on them.</li>
+            </ol>
+            <a class="dc-btn" href="https://discord.gg/PgGA8Zsj4g" target="_blank" rel="noopener noreferrer">Share yours in Discord</a>
+          </div>
+          <!-- community-shots:end -->
         </div>
       </section>
 
@@ -2419,6 +2453,7 @@
               id="newsletter-message"
               role="status"
             ></div>
+            <p class="dc-nudge" data-dc-nudge hidden>Can't wait for the next email? We post updates in our Discord as they happen. <a href="https://discord.gg/PgGA8Zsj4g" target="_blank" rel="noopener noreferrer">Join our Discord</a>.</p>
           </div>
         </div>
       </section>
@@ -2524,7 +2559,7 @@
 
     <!-- Discord Member Count Fetcher -->
     <!-- Scripts -->
-    <script src="script.min.js?v=ae3ec617" defer></script>
+    <script src="script.min.js?v=66f44426" defer></script>
 
     <!-- Gamalytic Wishlist Counter -->
     <!-- Animated Statistics Counter -->
@@ -2545,7 +2580,7 @@
       </svg>
     </button>
 
-    <aside aria-label="Wishlist shortcut">
+    <aside id="sticky-ctas" aria-label="Quick links">
     <!-- Sticky Wishlist Button -->
     <a
       id="sticky-wishlist"
@@ -2567,6 +2602,17 @@
         />
       </svg>
       <span>Wishlist</span>
+    </a>
+    <a
+      id="sticky-discord"
+      href="https://discord.gg/PgGA8Zsj4g"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Join the Windhelm Discord"
+      title="Join the Windhelm Discord"
+    >
+      <svg width="20" height="16" viewBox="0 0 71 55" fill="currentColor" aria-hidden="true"><path d="M60.1 4.9A58.5 58.5 0 0 0 45.65.42a.22.22 0 0 0-.23.1 40.8 40.8 0 0 0-1.8 3.7 54 54 0 0 0-16.23 0A37.4 37.4 0 0 0 25.56.52a.23.23 0 0 0-.23-.1A58.4 58.4 0 0 0 10.88 4.9a.2.2 0 0 0-.1.08C1.58 18.73-.94 32.14.3 45.4a.24.24 0 0 0 .09.16 58.8 58.8 0 0 0 17.72 8.96.23.23 0 0 0 .25-.08 42 42 0 0 0 3.63-5.9.22.22 0 0 0-.12-.31 38.7 38.7 0 0 1-5.54-2.64.23.23 0 0 1-.02-.38l1.1-.86a.22.22 0 0 1 .23-.03c11.62 5.3 24.2 5.3 35.68 0a.22.22 0 0 1 .23.03l1.1.86a.23.23 0 0 1-.02.38 36.3 36.3 0 0 1-5.54 2.64.23.23 0 0 0-.12.31 47 47 0 0 0 3.62 5.9.23.23 0 0 0 .25.08 58.6 58.6 0 0 0 17.75-8.96.23.23 0 0 0 .09-.16c1.48-15.32-2.48-28.62-10.5-40.42a.18.18 0 0 0-.09-.08ZM23.73 37.33c-3.5 0-6.38-3.22-6.38-7.16s2.83-7.16 6.38-7.16c3.58 0 6.44 3.24 6.38 7.16 0 3.94-2.83 7.16-6.38 7.16Zm23.59 0c-3.5 0-6.38-3.22-6.38-7.16s2.83-7.16 6.38-7.16c3.58 0 6.44 3.24 6.38 7.16 0 3.94-2.8 7.16-6.38 7.16Z"/></svg>
+      <span>Discord</span>
     </a>
     </aside>
   </body>

@@ -147,6 +147,8 @@
     })
       .then(function () {
         say("You're on the list! Check your inbox to confirm.", true);
+        var nudge = document.querySelector("[data-dc-nudge]");
+        if (nudge) nudge.hidden = false;
         input.value = "";
       })
       .catch(function () {

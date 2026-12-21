@@ -27,6 +27,8 @@ const ROOT = path.join(__dirname, "..");
 
 // Translated landing pages are generated first so the ?v= pass below covers them.
 require("./i18n").run();
+// Community screenshot wall on the homepage, from data/community-shots.json.
+require("./community").run();
 
 // Shared bundles keep their historic names; everything else is discovered:
 //   src/css/<page>.css -> <page>.min.css
@@ -35,7 +37,7 @@ const ASSETS = [
   { src: "src/script.js", out: "script.min.js", loader: "js" },
   // styles.css (structure), theme.css (look), cinematic.css (gameplay-first
   // redesign layer) are one bundle, in that order.
-  { src: ["src/styles.css", "src/theme.css", "src/cinematic.css"], out: "styles.min.css", loader: "css" },
+  { src: ["src/styles.css", "src/theme.css", "src/cinematic.css", "src/css/discord-panel.css"], out: "styles.min.css", loader: "css" },
   { src: "src/consent.js", out: "consent.min.js", loader: "js" },
 ];
 for (const [dir, ext, loader] of [

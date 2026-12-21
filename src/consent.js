@@ -128,7 +128,7 @@
       "border:1px solid #4f5bef;background:#4f5bef;color:#fff}" +
       ".wh-consent button.wh-secondary{background:transparent;color:#c3cae3;border-color:rgba(255,255,255,.25)}" +
       ".wh-consent button:focus-visible{outline:2px solid #9aa8ff;outline-offset:2px}" +
-      "#sticky-wishlist,#back-to-top{margin-bottom:var(--wh-consent-h,0px)}" +
+      "#sticky-ctas,#back-to-top{margin-bottom:var(--wh-consent-h,0px)}" +
       "@media(max-width:520px){.wh-consent{font-size:12px;gap:.4rem .75rem}.wh-consent p{flex:1 1 100%;text-align:center}}";
     document.head.appendChild(s);
   }

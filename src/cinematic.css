@@ -2294,3 +2294,268 @@ body .footer-langs a:focus-visible {
   color: #e2e8f0;
   text-decoration: underline;
 }
+
+/* ===== Discord growth ===== */
+
+/* What you get from joining */
+body .discord-perks {
+  list-style: none;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+body .discord-perks li {
+  flex: 0 1 240px;
+  padding: 0.9rem 1rem 0.9rem 2.6rem;
+  position: relative;
+  border: 1px solid rgba(88, 101, 242, 0.35);
+  background: rgba(88, 101, 242, 0.08);
+  border-radius: 10px;
+  color: var(--cine-body);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+body .discord-perks li::before {
+  content: "✓";
+  position: absolute;
+  left: 1rem;
+  top: 0.9rem;
+  color: #8f99ff;
+  font-weight: 800;
+}
+body .discord-perks strong {
+  display: block;
+  color: #fff;
+  margin-bottom: 0.15rem;
+}
+
+/* Community screenshot wall */
+body .cs-section {
+  padding: 5rem 0 2rem;
+}
+body .cs-kicker {
+  text-align: center;
+  color: var(--cine-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin: 0 0 0.6rem;
+}
+body .cs-title {
+  text-align: center;
+  font-family: var(--cine-display, "Cinzel", serif);
+  color: #f4ecdc;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 2rem;
+}
+body .cs-empty {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
+  border: 2px dashed rgba(232, 180, 90, 0.35);
+  border-radius: 16px;
+  text-align: center;
+  background: rgba(232, 180, 90, 0.04);
+}
+body .cs-empty-title {
+  color: #f4ecdc;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+body .cs-steps {
+  display: inline-block;
+  text-align: left;
+  margin: 0 0 1.5rem;
+  padding-left: 1.3rem;
+  color: var(--cine-body);
+}
+body .cs-steps li {
+  margin-bottom: 0.4rem;
+}
+body .cs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+body .cs-shot {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--cine-line);
+  background: #0f1016;
+}
+body .cs-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+body .cs-shot figcaption {
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--cine-body);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+body .cs-credit {
+  color: var(--cine-gold-hi);
+  font-weight: 700;
+}
+body .cs-more {
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--cine-body);
+}
+body .cs-more a {
+  color: #c7cdff;
+  font-weight: 700;
+}
+
+/* Trailer end card */
+body .cine-trailer-end {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(8, 9, 14, 0.86);
+  backdrop-filter: blur(4px);
+}
+body .cine-trailer-end[hidden] {
+  display: none;
+}
+body .cine-trailer-end-kicker {
+  margin: 0;
+  color: var(--cine-gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+body .cine-trailer-end-title {
+  margin: 0 0 1rem;
+  color: #fff;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  max-width: 32rem;
+}
+body .cine-trailer-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+body .cine-trailer-replay {
+  min-height: 48px;
+  padding: 0.7rem 1.3rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+body .cine-trailer-replay:focus-visible {
+  outline: 3px solid var(--cine-gold);
+  outline-offset: 3px;
+}
+
+/* Newsletter nudge sits under the form */
+body .ix-19 .dc-nudge {
+  max-width: 560px;
+  margin: 1rem auto 0;
+  text-align: left;
+}
+
+/* Sticky Wishlist + Discord pair */
+body #sticky-ctas {
+  position: fixed;
+  right: 5.5rem;
+  bottom: 2rem;
+  z-index: 900;
+  display: flex;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+body #sticky-ctas #sticky-wishlist,
+body #sticky-ctas #sticky-discord {
+  position: static;
+}
+body #sticky-discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.3rem;
+  border-radius: var(--cine-radius);
+  background: #5865f2;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 12px 30px -8px rgba(88, 101, 242, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+body #sticky-discord.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+body #sticky-discord:hover {
+  transform: translateY(-3px);
+  background: #4752c4;
+}
+body #sticky-discord:focus-visible {
+  outline: 3px solid #c7cdff;
+  outline-offset: 2px;
+}
+@media (max-width: 768px) {
+  body #sticky-ctas {
+    left: 64px;
+    right: 78px;
+    bottom: 1.25rem;
+    justify-content: center;
+  }
+  body #sticky-ctas #sticky-wishlist,
+  body #sticky-ctas #sticky-discord {
+    display: inline-flex !important;
+    flex: 1 1 0;
+    max-width: 128px;
+    justify-content: center;
+    padding: 0.7rem 0.45rem;
+    min-height: 48px;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
+  }
+  body #sticky-ctas #sticky-wishlist span,
+  body #sticky-ctas #sticky-discord span {
+    display: inline;
+  }
+}
+
+/* The play button is hidden once the trailer starts (its display:flex beat [hidden]) */
+body .cine-trailer-play[hidden] {
+  display: none;
+}
+@media (max-width: 420px) {
+  body #sticky-ctas #sticky-wishlist svg,
+  body #sticky-ctas #sticky-discord svg {
+    display: none;
+  }
+}

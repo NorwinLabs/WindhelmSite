@@ -599,17 +599,18 @@ if ("serviceWorker" in navigator) {
 }
 (function () {
   var btn = document.getElementById("back-to-top");
-  var wishlistBtn = document.getElementById("sticky-wishlist");
+  var sticky = [
+    document.getElementById("sticky-wishlist"),
+    document.getElementById("sticky-discord"),
+  ].filter(Boolean);
   window.addEventListener(
     "scroll",
     function () {
-      if (window.scrollY > 400) {
-        btn.classList.add("visible");
-        if (wishlistBtn) wishlistBtn.classList.add("visible");
-      } else {
-        btn.classList.remove("visible");
-        if (wishlistBtn) wishlistBtn.classList.remove("visible");
-      }
+      var show = window.scrollY > 400;
+      btn.classList.toggle("visible", show);
+      sticky.forEach(function (el) {
+        el.classList.toggle("visible", show);
+      });
     },
     { passive: true },
   );
@@ -659,6 +660,8 @@ if ("serviceWorker" in navigator) {
       });
       show("Thanks for subscribing! Check your email to confirm.", true);
       emailInput.value = "";
+      var nudge = document.querySelector("[data-dc-nudge]");
+      if (nudge) nudge.hidden = false;
     } catch (err) {
       show("Something went wrong. Please try again in a moment.", false);
     } finally {
@@ -1179,6 +1182,26 @@ if ("serviceWorker" in navigator) {
     if (p && p.catch) p.catch(function () {});
     video.focus();
   });
+
+  // End card: invite viewers to the Discord when the trailer finishes.
+  var end = document.getElementById("trailer-end");
+  var replay = document.getElementById("trailer-replay");
+  if (!end) return;
+  video.addEventListener("ended", function () {
+    end.hidden = false;
+  });
+  video.addEventListener("play", function () {
+    end.hidden = true;
+  });
+  if (replay) {
+    replay.addEventListener("click", function () {
+      end.hidden = true;
+      video.currentTime = 0;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      video.focus();
+    });
+  }
 })();
 
 // Click tracking for Steam and Discord links. Sent to Microsoft Clarity and,
