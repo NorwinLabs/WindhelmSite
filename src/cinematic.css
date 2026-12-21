@@ -2274,3 +2274,23 @@ body .ix-31 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Language links in the footer (translated landing pages) */
+body .footer-langs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+}
+body .footer-langs a {
+  color: #94a3b8;
+  text-decoration: none;
+  padding: 0.35rem 0.2rem;
+}
+body .footer-langs a:hover,
+body .footer-langs a:focus-visible {
+  color: #e2e8f0;
+  text-decoration: underline;
+}

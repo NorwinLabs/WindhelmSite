@@ -25,6 +25,9 @@ const esbuild = require("esbuild");
 
 const ROOT = path.join(__dirname, "..");
 
+// Translated landing pages are generated first so the ?v= pass below covers them.
+require("./i18n").run();
+
 // Shared bundles keep their historic names; everything else is discovered:
 //   src/css/<page>.css -> <page>.min.css
 //   src/js/<page>.js   -> <page>.min.js
