@@ -330,8 +330,7 @@ a {
 body .wh-consent {
   background: rgba(12, 13, 18, 0.96);
   color: var(--body);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-top: 1px solid var(--line);
   backdrop-filter: blur(10px);
 }
 body .wh-consent a {

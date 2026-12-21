@@ -1180,3 +1180,18 @@ if ("serviceWorker" in navigator) {
     video.focus();
   });
 })();
+
+// Click tracking for Steam and Discord links. Sent to Microsoft Clarity and,
+// when it is loaded (after consent, with an ID set), Google Analytics 4.
+(function () {
+  function track(name) {
+    if (typeof window.clarity === "function") window.clarity("event", name);
+    if (typeof window.gtag === "function") window.gtag("event", name);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    if (a.href.indexOf("store.steampowered.com") !== -1) track("steam_wishlist_click");
+    else if (a.href.indexOf("discord.gg") !== -1) track("discord_join_click");
+  });
+})();

@@ -20,7 +20,7 @@
     <!-- Content Security Policy for improved security -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://cloudflareinsights.com https://api.steampowered.com https://gamalytic.com https://www.clarity.ms https://*.clarity.ms https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://api.codetabs.com https://windhelm-steam-news.windhelmthegame.workers.dev https://windhelmthegame.cloudflareaccess.com https://discord.com https://buttondown.com; worker-src 'self';"
+      content="default-src 'self'; script-src 'self' https://www.clarity.ms https://scripts.clarity.ms https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://cloudflareinsights.com https://api.steampowered.com https://gamalytic.com https://www.clarity.ms https://*.clarity.ms https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://api.codetabs.com https://windhelm-steam-news.windhelmthegame.workers.dev https://windhelmthegame.cloudflareaccess.com https://discord.com https://buttondown.com; worker-src 'self';"
     />
 
     <meta
@@ -896,40 +896,13 @@
 
     <!-- Full stylesheet is render-blocking on purpose: loading it async made the
          unstyled page jump when it arrived (CLS ~1.6). -->
-    <link rel="stylesheet" href="styles.min.css?v=0b6f9c11" />
+    <link rel="stylesheet" href="styles.min.css?v=ab876f04" />
 
-    <!-- Click tracking (sent to Microsoft Clarity as custom events) -->
-    <script>
-      function trackEvent(eventName) {
-        if (typeof window.clarity === "function") {
-          window.clarity("event", eventName);
-        }
-      }
-
-      // Track Steam wishlist clicks
-      document.addEventListener("DOMContentLoaded", function () {
-        const steamLinks = document.querySelectorAll(
-          'a[href*="store.steampowered.com"]',
-        );
-        steamLinks.forEach((link) => {
-          link.addEventListener("click", function () {
-            trackEvent("steam_wishlist_click");
-          });
-        });
-
-        // Track Discord joins
-        const discordLinks = document.querySelectorAll('a[href*="discord.gg"]');
-        discordLinks.forEach((link) => {
-          link.addEventListener("click", function () {
-            trackEvent("discord_join_click");
-          });
-        });
-      });
-    </script>
 
       <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="media/apple-touch-icon.png" />
-    <script src="consent.min.js?v=ad86b2ca" defer></script>
+    <script src="consent.min.js?v=de55cf1c" defer></script>
+    <script src="motion.min.js?v=6585e705" defer></script>
   </head>
   <body class="glass-theme">
     <!-- Skip to main content for keyboard users -->
@@ -952,10 +925,10 @@
             <a href="#home" class="nav-link">Home</a>
             <a href="#gameplay" class="nav-link">Gameplay</a>
             <a href="#features" class="nav-link">Features</a>
+            <a href="#discord" class="nav-link">Community</a>
             <a href="#media" class="nav-link">Media</a>
             <a href="#updates" class="nav-link">News</a>
             <a href="#faq" class="nav-link">FAQ</a>
-            <a href="#discord" class="nav-link">Community</a>
             <a href="play.html" class="nav-link nav-link--play">Play <span class="nav-soon">Soon</span></a>
           </div>
           <div
@@ -965,7 +938,7 @@
             aria-hidden="true"
           ></div>
 
-          <div class="social-links" style="color: rgba(255, 255, 255, 0.7)">
+          <div class="social-links ix-1">
             <a
               href="https://www.youtube.com/@NorwinLabs"
               target="_blank"
@@ -1231,6 +1204,28 @@
               <span class="cine-trailer-play-label">Play trailer <span>0:53</span></span>
             </button>
           </div>
+          <details class="cine-trailer-desc">
+            <summary>Read what happens in the trailer</summary>
+            <p>The trailer has no sound or dialogue. Here is what it shows, scene by scene.</p>
+            <ol>
+              <li><span>0:00</span> Title card: the Windhelm logo and the words "A procedurally generated fantasy RPG".</li>
+              <li><span>0:03</span> Sweeping over green grasslands. Caption: "A world generated fresh every time".</li>
+              <li><span>0:08</span> Flying along a mountain ridge.</li>
+              <li><span>0:12</span> Moving through a pine forest. Caption: "Wander ancient forests".</li>
+              <li><span>0:14</span> Following a river through the hills.</li>
+              <li><span>0:17</span> Desert dunes. Caption: "Cross sun-baked dunes".</li>
+              <li><span>0:19</span> A still of the hero looking out over a sea of sand dunes.</li>
+              <li><span>0:22</span> White cliffs high above the forest. Caption: "Climb above the clouds".</li>
+              <li><span>0:26</span> The hero climbing a rock ledge.</li>
+              <li><span>0:28</span> The hero in a glowing crystal cave. Caption: "Descend into the deep".</li>
+              <li><span>0:31</span> A bone dragon looming over a skull-strewn lair. Caption: "Face what waits below".</li>
+              <li><span>0:35</span> The hero and a companion at a campfire at night. Caption: "Make camp. Find companions."</li>
+              <li><span>0:38</span> Travelling with a companion.</li>
+              <li><span>0:40</span> Two adventurers inside a candlelit tavern.</li>
+              <li><span>0:43</span> A wide meadow. Caption: "Every playthrough, a new tale".</li>
+              <li><span>0:47</span> End card: "Wishlist now on Steam. Free demo available. PC, PS5, Xbox Series X|S, Switch 2. windhelm.dev".</li>
+            </ol>
+          </details>
         </div>
       </section>
 
@@ -1382,7 +1377,7 @@
 
           <article class="cine-row">
             <div class="cine-row-media">
-              <img src="media/shots/dragon-lair.webp" width="1600" height="900"
+              <img src="media/shots/dragon-lair.webp" srcset="media/shots/dragon-lair-800.webp 800w, media/shots/dragon-lair.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" width="1600" height="900"
                 alt="A bone dragon looming over a skull-strewn lair" loading="lazy" />
               <span class="cine-live-tag" aria-hidden="true">In-game</span>
             </div>
@@ -1418,12 +1413,87 @@
               </div>
             </article>
             <article class="cine-mini">
-              <img src="media/WindhelmYoutubeBanner.jpg" width="1920" height="1080" alt="Windhelm logo over a windmill and floating islands" loading="lazy" />
+              <img src="media/WindhelmYoutubeBanner-1600.webp" srcset="media/WindhelmYoutubeBanner-800.webp 800w, media/WindhelmYoutubeBanner-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" width="1600" height="900" alt="Windhelm logo over a windmill and floating islands" loading="lazy" />
               <div class="cine-mini-body">
                 <h3>Shaped With the Community</h3>
                 <p>Share your stories, give feedback and help decide where Windhelm goes next.</p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Discord Community Section -->
+      <section id="discord" class="discord-section section-animate">
+        <div class="container">
+          <div class="ix-2"
+          >
+            <div class="ix-3">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 71 55"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z"
+                  fill="#5865F2"
+                />
+              </svg>
+              <h2 class="section-title ix-4">
+                Join Our Community
+              </h2>
+            </div>
+            <p class="section-subtitle ix-4">
+              Connect with fellow adventurers and shape the future of Windhelm.
+            </p>
+            
+            <!-- Live Discord Stats -->
+            <div class="ix-5" id="discord-stats">
+              <div class="ix-6">
+                <div class="ix-7">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5865F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span class="ix-8" id="discord-members">...</span>
+                </div>
+                <span class="ix-9">Members</span>
+              </div>
+              <div class="ix-6">
+                <div class="ix-7">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#43b581">
+                    <circle cx="12" cy="12" r="8"/>
+                  </svg>
+                  <span class="ix-10" id="discord-online">...</span>
+                </div>
+                <span class="ix-9">Online</span>
+              </div>
+            </div>
+            
+            <a class="ix-11"
+              href="https://discord.gg/PgGA8Zsj4g"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 71 55"
+                fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z"
+                />
+              </svg>
+              Join Discord
+            </a>
           </div>
         </div>
       </section>
@@ -1438,7 +1508,7 @@
           </header>
           <div class="gallery-grid">
             <button type="button" class="gallery-tile gallery-tile--wide" data-lightbox-img="media/shots/crystal-cave.webp" data-lightbox-caption="Crystal caverns">
-              <img src="media/shots/crystal-cave.webp" alt="The hero exploring a glowing crystal cave" width="1600" height="900" loading="lazy" />
+              <img src="media/shots/crystal-cave.webp" srcset="media/shots/crystal-cave-800.webp 800w, media/shots/crystal-cave.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="The hero exploring a glowing crystal cave" width="1600" height="900" loading="lazy" />
               <span class="gallery-label">Crystal caverns</span>
             </button>
             <button type="button" class="gallery-tile" data-lightbox-img="media/shots/dragon-lair.webp" data-lightbox-caption="The lair of Omed">
@@ -1458,7 +1528,7 @@
               <span class="gallery-label">Night camp</span>
             </button>
             <button type="button" class="gallery-tile gallery-tile--wide" data-lightbox-img="media/shots/tavern.webp" data-lightbox-caption="The tavern">
-              <img src="media/shots/tavern.webp" alt="Two adventurers inside a candlelit tavern" width="1600" height="900" loading="lazy" />
+              <img src="media/shots/tavern.webp" srcset="media/shots/tavern-800.webp 800w, media/shots/tavern.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw" alt="Two adventurers inside a candlelit tavern" width="1600" height="900" loading="lazy" />
               <span class="gallery-label">The tavern</span>
             </button>
             <button type="button" class="gallery-tile" data-lightbox-img="media/shots/companion.webp" data-lightbox-caption="Travelling with Robin">
@@ -1493,33 +1563,6 @@
               <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/cliffs.webp" data-src="media/clips/cliffs.mp4" aria-hidden="true"></video>
               <span class="gallery-badge">Clip</span><span class="gallery-label">White cliffs</span>
             </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Wishlist CTA -->
-      <section class="cine-cta section-animate" aria-labelledby="cta-title">
-        <div class="cine-cta-bg" aria-hidden="true">
-          <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/cliffs.webp" data-src="media/clips/cliffs.mp4"></video>
-        </div>
-        <div class="container cine-cta-inner">
-          <p class="cine-kicker">Your legend starts here</p>
-          <h2 id="cta-title" class="cine-title">Ready to begin your adventure?</h2>
-          <p class="cine-lede">
-            Wishlist Windhelm on Steam to be notified at launch — and try the
-            free demo today. Buy once, own it forever, every update included.
-          </p>
-          <div class="hero-cta">
-            <a
-              href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=features"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cta-button primary cine-btn-gold"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
-              Wishlist on Steam
-            </a>
-            <a href="https://discord.gg/PgGA8Zsj4g" target="_blank" rel="noopener noreferrer" class="cta-button secondary cine-btn-ghost">Join the Discord</a>
           </div>
         </div>
       </section>
@@ -1699,7 +1742,6 @@
         </div>
       </section>
 
-      <!-- Discord Community Section -->
       <!-- Player reviews + press quotes (rendered by scripts/update-reviews.js;
            hidden until there is at least one real quote) -->
       <section id="reviews" class="cine-reviews section-animate" aria-labelledby="reviews-title">
@@ -1714,97 +1756,29 @@
         </div>
       </section>
 
-      <section id="discord" class="discord-section section-animate">
-        <div class="container">
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              gap: 1.25rem;
-              text-align: center;
-            "
-          >
-            <div style="display: flex; align-items: center; gap: 0.75rem">
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 71 55"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z"
-                  fill="#5865F2"
-                />
-              </svg>
-              <h2 class="section-title" style="margin: 0">
-                Join Our Community
-              </h2>
-            </div>
-            <p class="section-subtitle" style="margin: 0">
-              Connect with fellow adventurers and shape the future of Windhelm.
-            </p>
-            
-            <!-- Live Discord Stats -->
-            <div id="discord-stats" style="display: flex; gap: 2rem; margin: 0.5rem 0; flex-wrap: wrap; justify-content: center;">
-              <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem;">
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5865F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
-                  <span id="discord-members" style="font-size: 1.5rem; font-weight: 700; color: #5865F2;">...</span>
-                </div>
-                <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">Members</span>
-              </div>
-              <div style="display: flex; flex-direction: column; align-items: center; gap: 0.25rem;">
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#43b581">
-                    <circle cx="12" cy="12" r="8"/>
-                  </svg>
-                  <span id="discord-online" style="font-size: 1.5rem; font-weight: 700; color: #43b581;">...</span>
-                </div>
-                <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">Online</span>
-              </div>
-            </div>
-            
+      <!-- Wishlist CTA -->
+      <section class="cine-cta section-animate" aria-labelledby="cta-title">
+        <div class="cine-cta-bg" aria-hidden="true">
+          <video class="cine-loop" muted loop playsinline preload="none" poster="media/clips/cliffs.webp" data-src="media/clips/cliffs.mp4"></video>
+        </div>
+        <div class="container cine-cta-inner">
+          <p class="cine-kicker">Your legend starts here</p>
+          <h2 id="cta-title" class="cine-title">Ready to begin your adventure?</h2>
+          <p class="cine-lede">
+            Wishlist Windhelm on Steam to be notified at launch — and try the
+            free demo today. Buy once, own it forever, every update included.
+          </p>
+          <div class="hero-cta">
             <a
-              href="https://discord.gg/PgGA8Zsj4g"
+              href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=features"
               target="_blank"
               rel="noopener noreferrer"
-              style="
-                display: inline-flex;
-                align-items: center;
-                gap: 0.6rem;
-                padding: 0.8rem 1.75rem;
-                background: #5865f2;
-                color: white;
-                border-radius: 0.625rem;
-                text-decoration: none;
-                font-weight: 700;
-                font-size: 1rem;
-                transition: all 0.3s ease;
-                box-shadow: 0 4px 12px rgba(88, 101, 242, 0.4);
-              "
+              class="cta-button primary cine-btn-gold"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 71 55"
-                fill="currentColor"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z"
-                />
-              </svg>
-              Join Discord
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+              Wishlist on Steam
             </a>
+            <a href="https://discord.gg/PgGA8Zsj4g" target="_blank" rel="noopener noreferrer" class="cta-button secondary cine-btn-ghost">Join the Discord</a>
           </div>
         </div>
       </section>
@@ -1861,32 +1835,133 @@
               </div>
             </div>
             <!-- BLOG-POSTS:END -->
-            <div
-              style="
-                text-align: center;
-                padding: 2rem 0;
-                margin-top: 2rem;
-                border-top: 1px solid rgba(245, 158, 11, 0.2);
-              "
+            <div class="ix-12"
             >
-              <p style="color: #94a3b8; margin-bottom: 1rem">
+              <p class="ix-13">
                 Want the latest updates?
               </p>
-              <a
+              <a class="ix-14"
                 href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=updates"
                 target="_blank"
                 rel="noopener noreferrer"
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 0.5rem;
-                  color: #f59e0b;
-                  text-decoration: none;
-                  font-weight: 600;
-                "
                 >View all posts on Steam</a
               >
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="faq section-animate">
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Got questions? We've got answers.</p>
+          </header>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>When will Windhelm be released?</summary>
+              <div class="faq-answer">
+                <p>
+                  We're working hard to deliver the best possible experience.
+                  Follow our
+                  <a
+                    href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=faq"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Steam page</a
+                  >
+                  and
+                  <a
+                    href="https://discord.gg/PgGA8Zsj4g"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Discord server</a
+                  >
+                  for the latest release date announcements.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>What platforms will Windhelm launch on?</summary>
+              <div class="faq-answer">
+                <p>
+                  Windhelm is planned for release on PC (Steam), PlayStation 5,
+                  Xbox Series X/S, and Nintendo Switch 2. All platforms will receive the same
+                  content and updates at no extra cost.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>How much will the game cost?</summary>
+              <div class="faq-answer">
+                <p>
+                  Pricing details will be announced closer to launch. What we
+                  can promise: buy it once, own it forever. No subscriptions, no
+                  season passes, no microtransactions. All future content
+                  updates are free for life.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What makes Windhelm different from other RPGs?</summary>
+              <div class="faq-answer">
+                <p>
+                  Windhelm combines procedural generation with rich narrative
+                  storytelling so that no two playthroughs are ever identical.
+                  Built by a small indie husband-wife team, every design
+                  decision is driven by passion rather than profit. We focus on
+                  authentic, meaningful gameplay over flashy graphics or
+                  monetisation schemes.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Will there be co-op or multiplayer?</summary>
+              <div class="faq-answer">
+                <p>
+                  Windhelm is designed as a single-player experience to preserve
+                  the personal, narrative-driven journey at its core.
+                  Multiplayer features may be explored in future updates — share
+                  your thoughts in our
+                  <a
+                    href="https://discord.gg/PgGA8Zsj4g"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Discord</a
+                  >!
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>How can I support the development?</summary>
+              <div class="faq-answer">
+                <p>
+                  The best way to support us is to
+                  <a
+                    href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=faq"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >wishlist the game on Steam</a
+                  >
+                  — it genuinely helps with visibility and launch momentum. You
+                  can also join our
+                  <a
+                    href="https://discord.gg/PgGA8Zsj4g"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Discord</a
+                  >, share the game with friends, and subscribe to our
+                  <a
+                    href="https://www.youtube.com/@NorwinLabs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >YouTube channel</a
+                  >.
+                </p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -2020,120 +2095,44 @@
         </div>
       </section>
 
-      <!-- FAQ Section -->
-      <section id="faq" class="faq section-animate">
+      <!-- Accessibility in the game -->
+      <section id="accessibility" class="cine-access section-animate" aria-labelledby="access-title">
         <div class="container">
-          <header class="section-header">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="section-subtitle">Got questions? We've got answers.</p>
+          <header class="cine-head">
+            <p class="cine-kicker">Accessibility</p>
+            <h2 class="cine-title" id="access-title">Windhelm should be for everyone</h2>
+            <p class="cine-lede">
+              The game is still in development, and we are choosing which
+              accessibility options to build next. Players with disabilities
+              help us decide.
+            </p>
           </header>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>When will Windhelm be released?</summary>
-              <div class="faq-answer">
-                <p>
-                  We're working hard to deliver the best possible experience.
-                  Follow our
-                  <a
-                    href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=faq"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Steam page</a
-                  >
-                  and
-                  <a
-                    href="https://discord.gg/PgGA8Zsj4g"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Discord server</a
-                  >
-                  for the latest release date announcements.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item">
-              <summary>What platforms will Windhelm launch on?</summary>
-              <div class="faq-answer">
-                <p>
-                  Windhelm is planned for release on PC (Steam), PlayStation 5,
-                  Xbox Series X/S, and Nintendo Switch 2. All platforms will receive the same
-                  content and updates at no extra cost.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item">
-              <summary>How much will the game cost?</summary>
-              <div class="faq-answer">
-                <p>
-                  Pricing details will be announced closer to launch. What we
-                  can promise: buy it once, own it forever. No subscriptions, no
-                  season passes, no microtransactions. All future content
-                  updates are free for life.
-                </p>
-              </div>
-            </details>
-
-            <details class="faq-item">
-              <summary>What makes Windhelm different from other RPGs?</summary>
-              <div class="faq-answer">
-                <p>
-                  Windhelm combines procedural generation with rich narrative
-                  storytelling so that no two playthroughs are ever identical.
-                  Built by a small indie husband-wife team, every design
-                  decision is driven by passion rather than profit. We focus on
-                  authentic, meaningful gameplay over flashy graphics or
-                  monetisation schemes.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item">
-              <summary>Will there be co-op or multiplayer?</summary>
-              <div class="faq-answer">
-                <p>
-                  Windhelm is designed as a single-player experience to preserve
-                  the personal, narrative-driven journey at its core.
-                  Multiplayer features may be explored in future updates — share
-                  your thoughts in our
-                  <a
-                    href="https://discord.gg/PgGA8Zsj4g"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Discord</a
-                  >!
-                </p>
-              </div>
-            </details>
-            <details class="faq-item">
-              <summary>How can I support the development?</summary>
-              <div class="faq-answer">
-                <p>
-                  The best way to support us is to
-                  <a
-                    href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=faq"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >wishlist the game on Steam</a
-                  >
-                  — it genuinely helps with visibility and launch momentum. You
-                  can also join our
-                  <a
-                    href="https://discord.gg/PgGA8Zsj4g"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Discord</a
-                  >, share the game with friends, and subscribe to our
-                  <a
-                    href="https://www.youtube.com/@NorwinLabs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >YouTube channel</a
-                  >.
-                </p>
-              </div>
-            </details>
+          <!--
+            When in-game options are confirmed, list them here as another
+            .access-card, for example: subtitles, key remapping, colour-blind
+            modes, motion and camera-shake settings, difficulty options.
+            Only list options that are actually in the current build.
+          -->
+          <div class="access-grid">
+            <article class="access-card">
+              <h3>Try before you buy</h3>
+              <p>The demo on Steam is free, so you can check how Windhelm plays for you before you wishlist or buy.</p>
+              <a href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=accessibility" target="_blank" rel="noopener noreferrer">Get the free demo →</a>
+            </article>
+            <article class="access-card">
+              <h3>Tell us what you need</h3>
+              <p>Subtitles, remappable controls, colour-blind modes, reduced camera shake or something else? Tell us what would make the game playable for you.</p>
+              <a href="https://discord.gg/PgGA8Zsj4g" target="_blank" rel="noopener noreferrer">Share it in our Discord →</a>
+            </article>
+            <article class="access-card">
+              <h3>This website</h3>
+              <p>The site works by keyboard and screen reader, and background motion can be paused at any time.</p>
+              <a href="accessibility.html">Read our accessibility statement →</a>
+            </article>
           </div>
         </div>
       </section>
+
 
       <!-- Team Section -->
       <section id="team" class="team section-animate">
@@ -2203,8 +2202,7 @@
       <!-- Contact Section -->
       <section
         id="contact"
-        class="contact section-animate"
-        style="padding-bottom: 5rem"
+        class="contact section-animate ix-15"
       >
         <div class="container">
           <header class="section-header">
@@ -2215,20 +2213,13 @@
             </p>
           </header>
 
-          <div
-            style="
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-              gap: 2rem;
-              margin-top: 3rem;
-            "
+          <div class="ix-16"
           >
             <!-- Discord Card -->
-            <a
+            <a class="ix-17"
               href="https://discord.gg/PgGA8Zsj4g"
               target="_blank"
               rel="noopener noreferrer"
-              style="text-decoration: none"
             >
               <div class="connect-card connect-card--discord">
                 <div>
@@ -2271,11 +2262,10 @@
             </a>
 
             <!-- Steam Card -->
-            <a
+            <a class="ix-17"
               href="https://store.steampowered.com/app/2171040/Windhelm/?utm_source=windhelm.dev&amp;utm_medium=website&amp;utm_campaign=contact"
               target="_blank"
               rel="noopener noreferrer"
-              style="text-decoration: none"
             >
               <div class="connect-card connect-card--steam">
                 <div>
@@ -2315,11 +2305,10 @@
             </a>
 
             <!-- YouTube Card -->
-            <a
+            <a class="ix-17"
               href="https://www.youtube.com/@NorwinLabs"
               target="_blank"
               rel="noopener noreferrer"
-              style="text-decoration: none"
             >
               <div class="connect-card connect-card--youtube">
                 <div>
@@ -2372,26 +2361,17 @@
 
       <!-- Newsletter Section -->
       <section
-        class="section-animate"
-        style="
-          padding: 4rem 0;
-          background: linear-gradient(
-            135deg,
-            rgba(30, 41, 59, 0.95),
-            rgba(17, 24, 39, 0.95)
-          );
-        "
+        class="section-animate ix-18"
       >
         <div class="container">
-          <div style="max-width: 600px; margin: 0 auto; text-align: center">
-            <svg
+          <div class="ix-19">
+            <svg class="ix-20"
               width="48"
               height="48"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
-              style="margin: 0 auto 1.5rem; color: #8b5cf6"
               aria-hidden="true"
             >
               <path
@@ -2399,75 +2379,38 @@
               />
               <polyline points="22,6 12,13 2,6" />
             </svg>
-            <h2
-              style="
-                font-size: 2.2rem;
-                font-weight: 700;
-                color: #f1f5f9;
-                margin-bottom: 1rem;
-              "
+            <h2 class="ix-21"
             >
               Stay Updated
             </h2>
-            <p
-              style="
-                font-size: 1.1rem;
-                color: #cbd5e1;
-                margin-bottom: 2rem;
-                line-height: 1.6;
-              "
+            <p class="ix-22"
             >
               Get notified when Windhelm launches, plus exclusive development
               updates and behind-the-scenes content.
             </p>
-            <form
+            <form class="ix-23"
               id="newsletter-form"
-              style="
-                display: flex;
-                gap: 0.75rem;
-                max-width: 500px;
-                margin: 0 auto;
-                flex-wrap: wrap;
-              "
             >
-              <input
+              <input class="ix-24"
                 type="email"
                 id="newsletter-email"
                 placeholder="Enter your email"
                 required
                 aria-label="Email address for newsletter"
-                style="
-                  flex: 1;
-                  min-width: 250px;
-                  padding: 0.875rem 1.25rem;
-                  border: 1px solid rgba(255, 255, 255, 0.2);
-                  border-radius: 0.5rem;
-                  background: rgba(15, 23, 42, 0.8);
-                  color: #fff;
-                  font-size: 1rem;
-                  font-family: inherit;
-                "
               />
               <button
                 type="submit"
-                class="cta-button primary"
-                style="padding: 0.875rem 2rem; white-space: nowrap"
+                class="cta-button primary ix-25"
               >
                 Subscribe
               </button>
             </form>
-            <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 1rem">
-              We respect your privacy. Unsubscribe at any time. <a href="privacy.html" style="color: #94a3b8; text-decoration: underline">Privacy policy</a>
+            <p class="ix-26">
+              We respect your privacy. Unsubscribe at any time. <a class="ix-27" href="privacy.html">Privacy policy</a>
             </p>
-            <div
+            <div class="ix-28"
               id="newsletter-message"
               role="status"
-              style="
-                margin-top: 1rem;
-                padding: 0.75rem;
-                border-radius: 0.5rem;
-                display: none;
-              "
             ></div>
           </div>
         </div>
@@ -2475,7 +2418,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="footer" style="padding: 1.5rem 0 7rem">
+    <footer class="footer ix-29">
       <div class="container">
         <div class="footer-content">
           <div class="footer-brand">
@@ -2490,227 +2433,71 @@
               <a href="https://norwinlabs.com" rel="noopener">NorwinLabs</a>.
               All rights reserved.
             </p>
-            <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.4rem">
+            <p class="ix-30">
               Special thanks to our early backer: Cody Palmer
             </p>
           </div>
-          <nav
+          <nav class="ix-31"
             aria-label="Footer navigation"
-            style="
-              display: flex;
-              flex-wrap: wrap;
-              gap: 0.25rem 1.25rem;
-              justify-content: center;
-            "
           >
-            <a
+            <a class="footer-link"
               href="#home"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Home</a
             >
-            <a
+            <a class="footer-link"
               href="#features"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Features</a
             >
-            <a
+            <a class="footer-link"
               href="#discord"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Discord</a
             >
-            <a
+            <a class="footer-link"
               href="#updates"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Updates</a
             >
-            <a
+            <a class="footer-link"
               href="#faq"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >FAQ</a
             >
-            <a
+            <a class="footer-link"
               href="#contact"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Contact</a
             >
-            <a
+            <a class="footer-link"
               href="world.html"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Explore the World</a
             >
-            <a
+            <a class="footer-link"
               href="#roadmap"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Roadmap</a
             >
-            <a
+            <a class="footer-link"
               href="test-branch.html"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Test Branch</a
             >
-            <a
+            <a class="footer-link"
               href="presskit.html"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Press Kit</a
             >
-            <a
+            <a class="footer-link"
               href="privacy.html"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Privacy</a
             >
-            <a
+            <a class="footer-link"
+              href="accessibility.html"
+              >Accessibility</a
+            >
+            <a class="footer-link"
               href="#" data-cookie-settings
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Cookie settings</a
             >
-            <a
+            <a class="footer-link"
               href="https://norwinlabs.com/software.html#opensource"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Open Source</a
             >
-            <a
+            <a class="footer-link"
               href="https://norwinlabs.com/portfolio.html"
-              style="
-                color: #94a3b8;
-                text-decoration: none;
-                font-size: 0.8rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                font-weight: 600;
-                transition: color 0.2s;
-              "
-              onmouseover="this.style.color = '#e2e8f0'"
-              onmouseout="this.style.color = '#94a3b8'"
               >Portfolio</a
             >
           </nav>
@@ -2723,7 +2510,7 @@
 
     <!-- Discord Member Count Fetcher -->
     <!-- Scripts -->
-    <script src="script.min.js?v=87b383e1" defer></script>
+    <script src="script.min.js?v=ae3ec617" defer></script>
 
     <!-- Gamalytic Wishlist Counter -->
     <!-- Animated Statistics Counter -->
